@@ -43,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/datasets",
     "/projects",
     "/career",
+    "/interview",
     "/pricing",
   ].map((p) => ({ url: `${site.url}${p}`, priority: p ? 0.8 : 1 }));
   const datasetPages = datasets.map((d) => ({ url: `${site.url}/datasets/${d.slug}`, priority: 0.6 }));
