@@ -256,4 +256,26 @@ d("practice, leaderboard and AI quota", () => {
     expect(blocked.data.allowed).toBe(false);
     expect(blocked.data.limit).toBe(25);
   });
+
+  it("keeps mentor conversations private and blocks learners from writing messages directly", async () => {
+    const owner = await newLearner();
+    const other = await newLearner();
+    const { data: convo } = await admin().from("ai_conversations").insert({ user_id: owner.id, title: "Joins" }).select("id").single();
+    await admin().from("ai_messages").insert({ conversation_id: convo!.id, user_id: owner.id, role: "user", content: "What is a join?" });
+
+    const mine = await owner.client.from("ai_messages").select("content").eq("conversation_id", convo!.id);
+    expect(mine.data).toHaveLength(1);
+    const theirs = await other.client.from("ai_messages").select("content").eq("conversation_id", convo!.id);
+    expect(theirs.data).toHaveLength(0);
+
+    const forged = await owner.client.from("ai_messages").insert({ conversation_id: convo!.id, user_id: owner.id, role: "assistant", content: "fake" });
+    expect(forged.error).not.toBeNull();
+    const newConvo = await owner.client.from("ai_conversations").insert({ user_id: owner.id, title: "x" });
+    expect(newConvo.error).not.toBeNull();
+
+    await other.client.from("ai_conversations").delete().eq("id", convo!.id);
+    expect((await admin().from("ai_conversations").select("id").eq("id", convo!.id)).data).toHaveLength(1);
+    await owner.client.from("ai_conversations").delete().eq("id", convo!.id);
+    expect((await admin().from("ai_conversations").select("id").eq("id", convo!.id)).data).toHaveLength(0);
+  });
 });

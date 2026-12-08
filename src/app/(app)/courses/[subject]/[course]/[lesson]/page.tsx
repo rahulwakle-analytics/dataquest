@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, BookMarked, Briefcase, CheckCircle2, ChevronRight, Circle, Clock, Hammer, ListOrdered, MessageSquareQuote, Target } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookMarked, Bot, Briefcase, CheckCircle2, ChevronRight, Circle, Clock, Hammer, ListOrdered, MessageSquareQuote, Target } from "lucide-react";
 import { Reveal } from "@/components/career/reveal";
 import { CodeBlock } from "@/components/learn/code-block";
 import { PracticeQuestion } from "@/components/learn/practice-question";
@@ -12,6 +12,7 @@ import { TableExercise } from "@/components/practice/table-exercise";
 import { Badge, difficultyVariant } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { FormulaQuestion, Playground, TableQuestion, TextQuestion } from "@/content/types";
+import { isMentorConfigured } from "@/lib/ai/mentor";
 import { getViewer } from "@/lib/auth/session";
 import { getBookmarkState, getCompletedLessonIds, getLesson } from "@/lib/catalog/queries";
 import { cn } from "@/lib/utils";
@@ -298,6 +299,14 @@ export default async function LessonPage({ params }: Props) {
               </ul>
             )}
             <CompletionPanel completed={done.has(lesson.id)} quizHref={topicQuiz ? `/quizzes/${topicQuiz.slug}` : null} quizQuestions={topicQuiz?.questionCount ?? 0} signedIn={Boolean(viewer)} loginHref={loginHref} />
+            {isMentorConfigured() && (
+              <Link
+                href={viewer ? `/mentor?lesson=${lesson.id}` : `/login?next=${encodeURIComponent(`/mentor?lesson=${lesson.id}`)}`}
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
+              >
+                <Bot className="size-4" aria-hidden="true" /> Stuck? Ask the AI mentor about this lesson
+              </Link>
+            )}
           </Section>
         </div>
 

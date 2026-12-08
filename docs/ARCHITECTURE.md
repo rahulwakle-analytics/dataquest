@@ -50,3 +50,11 @@ npm run dev
 ```
 
 Make yourself an admin locally: `update profiles set role = 'admin' where id = '<your user id>';`
+
+## AI mentor
+
+- `POST /api/mentor` (`src/app/api/mentor/route.ts`) is the only place the model is called. Checks run in order: `ANTHROPIC_API_KEY` present, same-origin request, signed-in session, Zod input validation (4,000 characters max), a burst limit of 6 messages per minute, then the atomic daily quota `consume_ai_quota` (25 per day free, 200 for Pro or staff).
+- Conversation history is read from `ai_messages` on the server, never from the browser. Learners can read and delete their own conversations but cannot insert messages, so they cannot plant fake assistant turns.
+- Model: `claude-opus-5-5` by default (override with `ANTHROPIC_MODEL`), medium effort, streamed, with server-side refusal fallbacks enabled (`fallbacks: "default"`). Users are identified to Anthropic only by a salted hash.
+- When the key is missing, the Mentor page explains that the feature is off and lesson pages hide the "Ask the AI mentor" link.
+- E2E tests run against `tests/e2e/mock-anthropic.mjs` (start it, then run the app with `ANTHROPIC_API_KEY=test-key ANTHROPIC_BASE_URL=http://127.0.0.1:4010` and set `MOCK_ANTHROPIC_LOG=/tmp/mock-anthropic.jsonl` for Playwright).
