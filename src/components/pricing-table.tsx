@@ -5,16 +5,14 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { site } from "@/lib/site";
 
-const free = ["Five challenges per day", "Basic learning paths", "Limited hints", "Basic progress dashboard", "Community leaderboard"];
-const pro = [
-  "Unlimited challenges",
-  "Complete explanations",
-  "Advanced datasets",
-  "Interview preparation",
-  "Guided projects",
-  "Advanced analytics",
-  "Detailed progress reports",
+const free = [
+  "Every published course and lesson",
+  "All quizzes, chapter tests and assessments",
+  "SQL, Excel, Python and Power BI practice",
+  "Guided projects and interview preparation",
+  "Progress, XP, streaks and achievements",
 ];
+const pro = ["Everything in Free", "Advanced datasets and projects", "Higher AI mentor limits", "Detailed progress reports", "Certificates of completion"];
 
 function Features({ items }: { items: string[] }) {
   return (
@@ -35,14 +33,14 @@ export function PricingTable() {
       <div className="mx-auto grid max-w-4xl gap-6 md:grid-cols-2">
         <Card className="flex flex-col p-7">
           <h3 className="text-lg font-semibold">Free</h3>
-          <p className="mt-1 text-sm text-muted">Learn the fundamentals and build a daily habit.</p>
+          <p className="mt-1 text-sm text-muted">Everything published today, with no time limit.</p>
           <p className="mt-6 text-4xl font-semibold tracking-tight">
             $0<span className="text-base font-normal text-muted"> / forever</span>
           </p>
           <Features items={free} />
           <div className="flex-1" />
           <Button asChild variant="secondary" className="mt-8 w-full">
-            <Link href="/paths/sql/select">Start Practising Free</Link>
+            <Link href="/courses">Start learning free</Link>
           </Button>
         </Card>
 
@@ -51,7 +49,7 @@ export function PricingTable() {
             <h3 className="text-lg font-semibold">Pro</h3>
             <Badge variant="violet">Not yet available</Badge>
           </div>
-          <p className="mt-1 text-sm text-muted">Everything you need to become job-ready.</p>
+          <p className="mt-1 text-sm text-muted">Planned extras for learners who want to go further.</p>
           <p className="mt-6 text-4xl font-semibold tracking-tight">
             {site.proPrice ? (
               <>
@@ -70,8 +68,8 @@ export function PricingTable() {
         </Card>
       </div>
       <p id="pro-note" className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted">
-        Payments are not active, so nothing can be purchased today. Plan limits start when accounts launch; until then
-        every published lesson is free to use without signing up.
+        Payments are not active, so nothing can be purchased today. The Pro list is a plan, not a promise, and nothing that is
+        free today will move behind Pro without notice.
       </p>
     </div>
   );

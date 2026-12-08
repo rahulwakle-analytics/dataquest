@@ -1,12 +1,22 @@
 import Link from "next/link";
 import { Logo } from "@/components/logo";
-import { tools } from "@/content/paths";
 import { site } from "@/lib/site";
 
 export function SiteFooter() {
   const social = site.social.filter((s) => s.href);
   const cols = [
-    { title: "Learn", links: tools.map((t) => ({ label: t.name, href: `/courses/${t.slug}` })) },
+    {
+      title: "Learn",
+      links: [
+        { label: "Data Analytics Fundamentals", href: "/courses/analytics-fundamentals" },
+        { label: "Excel", href: "/courses/excel" },
+        { label: "SQL", href: "/courses/sql" },
+        { label: "Power BI", href: "/courses/power-bi" },
+        { label: "Python", href: "/courses/python" },
+        { label: "Statistics", href: "/courses/statistics" },
+        { label: "All subjects", href: "/courses" },
+      ],
+    },
     {
       title: "Platform",
       links: [
@@ -25,10 +35,10 @@ export function SiteFooter() {
     {
       title: "Start here",
       links: [
-        { label: "First SQL lesson", href: "/paths/sql/select" },
-        { label: "Excel formula practice", href: "/paths/excel/formulas-and-cell-references" },
+        { label: "First SQL lesson", href: "/courses/sql/sql-fundamentals/select" },
+        { label: "Excel practice", href: "/practice/excel" },
+        { label: "Interview Prep", href: "/interview" },
         { label: "How it works", href: "/#how-it-works" },
-        { label: "Featured challenges", href: "/#challenges" },
       ],
     },
   ];
