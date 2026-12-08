@@ -17,7 +17,6 @@ const securityHeaders = [
 const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  eslint: { ignoreDuringBuilds: true },
   async redirects() {
     return [
       { source: "/paths", destination: "/courses", permanent: true },
