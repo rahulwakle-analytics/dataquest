@@ -138,8 +138,9 @@ d("quiz engine", () => {
     const { data, error } = await client.rpc("start_quiz_attempt", { p_quiz_id: quiz.id });
     expect(error).toBeNull();
     const text = JSON.stringify(data);
-    expect(text).not.toContain("is_correct");
-    expect(text).not.toContain("explanation");
+    // Match JSON keys, not words: question text may legitimately use the word "explanation".
+    expect(text).not.toMatch(/"is_correct"\s*:/);
+    expect(text).not.toMatch(/"explanation"\s*:/);
     expect(data.questions.length).toBeGreaterThan(0);
   });
 
