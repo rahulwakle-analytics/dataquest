@@ -1,0 +1,44 @@
+name: Set up hosted database
+
+# Run once by hand (Actions tab -> "Set up hosted database" -> Run workflow) after creating
+# the Supabase project. It applies every migration and loads the course content seed.
+# Needs one repository secret, SUPABASE_DB_URL: the "Session pooler" connection string from
+# Supabase -> Connect (GitHub runners have no IPv6, so the direct connection will not work).
+on:
+  workflow_dispatch:
+    inputs:
+      include_seed:
+        description: "Load course content (seed.sql). Turn off when only applying new migrations."
+        type: boolean
+        default: true
+
+concurrency:
+  group: setup-database
+  cancel-in-progress: false
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check the secret is set
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ -z "$SUPABASE_DB_URL" ]; then
+            echo "::error::Add the SUPABASE_DB_URL repository secret first (Settings -> Secrets and variables -> Actions)."
+            exit 1
+          fi
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Apply migrations${{ inputs.include_seed && ' and seed' || '' }}
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          if [ "${{ inputs.include_seed }}" = "true" ]; then
+            supabase db push --db-url "$SUPABASE_DB_URL" --include-seed --yes
+          else
+            supabase db push --db-url "$SUPABASE_DB_URL" --yes
+          fi
