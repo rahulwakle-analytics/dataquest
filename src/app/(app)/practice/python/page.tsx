@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChallengeList } from "@/components/practice/challenge-list";
 import { PageHeader } from "@/components/page-header";
-import { pythonChallenges, XP } from "@/content/python-challenges";
+import { listChallenges, xpMap } from "@/lib/practice/repo";
 
 export const metadata: Metadata = {
   title: "Python Practice: write and run real pandas code",
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/practice/python" },
 };
 
-export default function PythonPracticePage() {
+export default async function PythonPracticePage() {
+  const challenges = await listChallenges("python");
   return (
     <div className="container py-14 sm:py-20">
       <PageHeader
@@ -20,10 +21,10 @@ export default function PythonPracticePage() {
       />
       <div className="mx-auto mt-10 max-w-3xl">
         <ChallengeList
-          challenges={pythonChallenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
+          challenges={challenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
           basePath="/practice/python"
           idPrefix="practice-python"
-          xp={XP}
+          xp={xpMap(challenges)}
           progressLabel="Python challenges solved"
         />
         <p className="mt-8 text-sm text-muted">

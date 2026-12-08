@@ -2,10 +2,12 @@
 
 import { useSyncExternalStore } from "react";
 
+import { recordChallengeSolve } from "@/lib/practice/actions";
+
 /**
- * Phase 1 progress store. Progress is saved in this browser's localStorage and
- * only ever written after a knowledge check has been validated. Phase 2 swaps
- * this module's read/write for Supabase without changing its callers.
+ * Local progress store for in-browser exercises. Progress is written only after an engine has
+ * validated the answer. Practice-challenge solves ("practice-<engine>/<slug>") are also sent to the
+ * server, which records them for signed-in learners and grants XP once.
  */
 const KEY = "dq:progress:v1";
 
@@ -77,8 +79,24 @@ export function recordCheck(topicId: string, index: number, correct: boolean, to
 export function recordExercise(topicId: string, index: number) {
   const state = read();
   const prev = state[topicId] ?? { checks: {} };
+  const m = /^practice-(sql|excel|python|powerbi)\/([a-z0-9-]+)$/.exec(topicId);
+  // Always report to the server: the solve may be local-only from before the learner signed in.
+  if (m) void recordChallengeSolve(m[1], m[2]).catch(() => undefined);
   if (prev.exercises?.[index]) return;
   write({ ...state, [topicId]: { ...prev, exercises: { ...prev.exercises, [index]: new Date().toISOString() } } });
+}
+
+/** Marks server-recorded solves as solved locally (used when a learner signs in on a new device). */
+export function mergeServerSolves(ids: string[]) {
+  const state = read();
+  let changed = false;
+  const next = { ...state };
+  for (const id of ids) {
+    if (next[id]?.exercises?.[0]) continue;
+    next[id] = { ...(next[id] ?? { checks: {} }), exercises: { ...next[id]?.exercises, 0: new Date().toISOString() } };
+    changed = true;
+  }
+  if (changed) write(next);
 }
 
 export function isSolved(state: ProgressState, topicId: string, index: number) {

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ChallengeList } from "@/components/practice/challenge-list";
 import { PageHeader } from "@/components/page-header";
 import { TableExercise } from "@/components/practice/table-exercise";
-import { sheetChallenges, sortFilterChallenges, XP } from "@/content/sheet-challenges";
+import { sortFilterChallenges } from "@/content/sheet-challenges";
+import { listChallenges, xpMap } from "@/lib/practice/repo";
 
 export const metadata: Metadata = {
   title: "Excel Practice: an editable spreadsheet, checked by calculation",
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/practice/excel" },
 };
 
-export default function ExcelPracticePage() {
+export default async function ExcelPracticePage() {
+  const challenges = await listChallenges("excel");
   return (
     <div className="container py-14 sm:py-20">
       <PageHeader
@@ -21,10 +23,10 @@ export default function ExcelPracticePage() {
       />
       <div className="mx-auto mt-10 max-w-3xl">
         <ChallengeList
-          challenges={sheetChallenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
+          challenges={challenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
           basePath="/practice/excel"
           idPrefix="practice-excel"
-          xp={XP}
+          xp={xpMap(challenges)}
           progressLabel="Excel challenges solved"
         />
 
