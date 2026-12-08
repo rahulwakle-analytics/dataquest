@@ -36,8 +36,8 @@ test.describe("learner journey", () => {
     await page.getByRole("button", { name: "See results" }).click();
     await page.waitForURL(/\/quizzes\/attempt\//);
     await expect(page.getByRole("heading", { name: "Passed" })).toBeVisible();
-    // 15 quiz XP + 20 lesson XP + first-lesson and first-quiz badges (10 each).
-    await expect(page.getByText("+55 XP")).toBeVisible();
+    // 15 quiz + 20 lesson + badges: First Step 10, Quiz Taker 10, Flawless 25.
+    await expect(page.getByText("+80 XP")).toBeVisible();
     await expect(page.getByText("First Step")).toBeVisible();
 
     await page.getByRole("link", { name: "Back to the lesson" }).click();
