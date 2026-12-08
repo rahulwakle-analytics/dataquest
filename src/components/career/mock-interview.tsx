@@ -104,10 +104,10 @@ export function MockInterview({ questions }: { questions: InterviewQuestion[] })
           <Timer className="size-4" aria-hidden="true" /> {clock(seconds)}
         </span>
       </div>
-      <p className="mt-1 text-xs font-medium uppercase tracking-wide text-muted">{q.category}</p>
+      <p className="mt-1 text-xs font-medium text-muted">{q.category}</p>
       <h3 className="mt-2 text-xl font-semibold tracking-tight">{q.q}</h3>
 
-      <label htmlFor="mock-notes" className="mt-5 block text-xs font-medium uppercase tracking-wide text-muted">
+      <label htmlFor="mock-notes" className="mt-5 block text-xs font-medium text-muted">
         Notes (optional)
       </label>
       <textarea

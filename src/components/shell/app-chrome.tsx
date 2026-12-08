@@ -62,12 +62,12 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
           <div className="flex-1" />
           {viewer && (
             <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/achievements" className="focus-ring flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm" title="Current learning streak">
+              <Link href="/achievements" className="focus-ring flex items-center gap-1.5 rounded-full border border-border bg-surface/60 px-3 py-1 text-sm transition-colors hover:border-primary/40" title="Current learning streak">
                 <Flame className="size-4 text-warning" aria-hidden />
                 <span className="font-medium tabular-nums">{viewer.streak}</span>
                 <span className="sr-only">day streak</span>
               </Link>
-              <Link href="/achievements" className="focus-ring flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-sm" title="Total XP">
+              <Link href="/achievements" className="focus-ring flex items-center gap-1.5 rounded-full border border-border bg-surface/60 px-3 py-1 text-sm transition-colors hover:border-primary/40" title="Total XP">
                 <Zap className="size-4 text-primary" aria-hidden />
                 <span className="font-medium tabular-nums">{viewer.xp.toLocaleString()}</span>
                 <span className="sr-only">XP</span>
@@ -88,7 +88,8 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
             </div>
           )}
         </header>
-        <main id="main" className="flex-1 pb-20 lg:pb-0">
+        <main id="main" className="relative isolate flex-1 pb-20 lg:pb-0">
+          <div aria-hidden className="app-glow pointer-events-none absolute inset-x-0 top-0 -z-10 h-80" />
           {children}
         </main>
       </div>

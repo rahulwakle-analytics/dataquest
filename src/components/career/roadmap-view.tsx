@@ -88,7 +88,7 @@ export function RoadmapView({ stages }: { stages: StageData[] }) {
                     className="flex w-full items-center gap-4 px-5 py-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                   >
                     <span className="min-w-0 flex-1">
-                      <span className="block text-xs font-medium uppercase tracking-wide text-muted">Stage {i + 1}</span>
+                      <span className="block text-xs font-medium text-muted">Stage {i + 1}</span>
                       <span className="block text-lg font-semibold tracking-tight">{s.title}</span>
                     </span>
                     {st.complete ? <Badge variant="success">Complete</Badge> : isNext ? <Badge variant="primary">Up next</Badge> : null}

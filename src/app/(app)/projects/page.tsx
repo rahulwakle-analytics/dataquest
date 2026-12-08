@@ -51,12 +51,12 @@ export default function ProjectsPage() {
                 )}
               </div>
               <h2 className="mt-4 text-2xl font-semibold tracking-tight">{p.title}</h2>
-              <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted">Business problem</h3>
+              <h3 className="mt-5 text-sm font-semibold text-muted">Business problem</h3>
               <p className="mt-1.5 leading-relaxed">{p.problem}</p>
 
               <div className="mt-6 grid gap-6 sm:grid-cols-2">
                 <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">Objectives</h3>
+                  <h3 className="text-sm font-semibold text-muted">Objectives</h3>
                   <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
                     {p.objectives.map((o) => (
                       <li key={o}>{o}</li>
@@ -64,18 +64,18 @@ export default function ProjectsPage() {
                   </ul>
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold uppercase tracking-wide text-muted">Deliverables</h3>
+                  <h3 className="text-sm font-semibold text-muted">Deliverables</h3>
                   <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
                     {p.deliverables.map((d) => (
                       <li key={d}>{d}</li>
                     ))}
                   </ul>
-                  <h3 className="mt-5 text-sm font-semibold uppercase tracking-wide text-muted">Dataset</h3>
+                  <h3 className="mt-5 text-sm font-semibold text-muted">Dataset</h3>
                   <p className="mt-2 text-sm">{p.dataset}</p>
                 </div>
               </div>
 
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-muted">Step-by-step tasks</h3>
+              <h3 className="mt-6 text-sm font-semibold text-muted">Step-by-step tasks</h3>
               <ProjectProgress slug={p.slug} taskCount={p.tasks.length} />
               <ul className="mt-3 space-y-2.5">
                 {p.tasks.map((t, i) => (
@@ -83,7 +83,7 @@ export default function ProjectsPage() {
                 ))}
               </ul>
 
-              <h3 className="mt-6 text-sm font-semibold uppercase tracking-wide text-muted">Portfolio deliverables</h3>
+              <h3 className="mt-6 text-sm font-semibold text-muted">Portfolio deliverables</h3>
               <p className="mt-1.5 text-sm text-muted">What a finished run of this project leaves you with, ready to show a reviewer or put in a portfolio.</p>
               <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed">
                 {p.portfolioDeliverables.map((d) => (

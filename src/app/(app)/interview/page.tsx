@@ -64,7 +64,7 @@ export default async function InterviewPage() {
           {detail?.subject.courses.length ? (
             <div className="grid gap-4 md:grid-cols-2">
               {detail.subject.courses.map((c) => (
-                <Link key={c.id} href={`/courses/interview-prep/${c.slug}`} className="group rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <Link key={c.id} href={`/courses/interview-prep/${c.slug}`} className="group lift rounded-2xl border border-border bg-card p-5 hover:border-primary/50">
                   <Badge variant="neutral">{LEVEL_LABEL[c.level]}</Badge>
                   <h3 className="mt-3 font-semibold">{c.title}</h3>
                   <p className="mt-1 text-sm text-muted">
@@ -96,7 +96,7 @@ export default async function InterviewPage() {
           <ul className="grid gap-2 sm:grid-cols-2">
             {sqlSet.map((c) => (
               <li key={c.slug}>
-                <Link href={`/practice/sql/${c.slug}`} className="flex items-center justify-between gap-3 rounded-xl border border-border bg-card px-4 py-3 text-sm hover:border-primary/50">
+                <Link href={`/practice/sql/${c.slug}`} className="flex items-center justify-between gap-3 lift rounded-xl border border-border bg-card px-4 py-3 text-sm hover:border-primary/50">
                   <span className="flex items-center gap-2">
                     <Terminal className="size-4 text-primary" aria-hidden="true" />
                     {c.title}
@@ -124,14 +124,14 @@ export default async function InterviewPage() {
         </Section>
 
         <Section id="materials" title="Resume, portfolio and LinkedIn" lead="Get shortlisted first. These guides show what recruiters look for and how to present your projects.">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="stagger grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[
               { href: "/career#resume", icon: FileText, title: "Resume", body: "Write bullet points that show impact, with a before-and-after example." },
               { href: "/career#portfolio", icon: Briefcase, title: "Portfolio", body: "Three well-explained projects, each showing a different skill." },
               { href: "/career#linkedin", icon: Linkedin, title: "LinkedIn", body: "A headline and About section that recruiters find." },
               { href: "/roadmap", icon: Map, title: "Learning roadmap", body: "The order to learn skills in, from first spreadsheet to job-ready." },
             ].map((m) => (
-              <Link key={m.href} href={m.href} className="group rounded-2xl border border-border bg-card p-5 hover:border-primary/50">
+              <Link key={m.href} href={m.href} className="group lift rounded-2xl border border-border bg-card p-5 hover:border-primary/50">
                 <m.icon className="size-5 text-primary" aria-hidden="true" />
                 <h3 className="mt-3 font-semibold">{m.title}</h3>
                 <p className="mt-1 text-sm text-muted">{m.body}</p>

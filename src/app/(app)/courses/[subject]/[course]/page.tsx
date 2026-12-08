@@ -75,7 +75,7 @@ export default async function CoursePage({ params }: Props) {
                 <li key={m.id} className="rounded-2xl border border-border bg-card">
                   <div className="flex items-start justify-between gap-4 border-b border-border p-5">
                     <div>
-                      <p className="text-xs font-medium uppercase tracking-wider text-muted">Module {mi + 1}</p>
+                      <p className="text-xs font-medium text-muted">Module {mi + 1}</p>
                       <h2 className="mt-1 font-semibold">{m.title}</h2>
                       <p className="mt-1 text-sm text-muted">{m.summary}</p>
                     </div>

@@ -76,10 +76,10 @@ export function QuizBrowser({ items }: { items: QuizListItem[] }) {
       {visible.length === 0 ? (
         <EmptyState title="No quizzes match these filters" description="Try another subject or quiz type." />
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2">
+        <ul className="stagger grid gap-3 md:grid-cols-2">
           {visible.map((q) => (
             <li key={q.id}>
-              <Link href={`/quizzes/${q.slug}`} className="focus-ring group flex h-full flex-col rounded-xl border border-border bg-card p-4 hover:border-primary/50">
+              <Link href={`/quizzes/${q.slug}`} className="focus-ring group flex h-full flex-col lift rounded-xl border border-border bg-card p-4 hover:border-primary/50">
                 <div className="flex items-center gap-2 text-xs text-muted">
                   <span>{q.subjectName}</span>
                   <span>·</span>

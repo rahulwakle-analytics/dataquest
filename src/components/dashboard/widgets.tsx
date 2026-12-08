@@ -8,7 +8,8 @@ export function Ring({ value, size = 64, stroke = 6, tone = "primary", children,
     <div className="relative grid shrink-0 place-items-center" style={{ width: size, height: size }} role="img" aria-label={label}>
       <svg width={size} height={size} className="absolute inset-0 -rotate-90" aria-hidden>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--surface))" strokeWidth={stroke} />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={`rgb(var(--${tone}))`} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${v * c} ${c}`} className="transition-[stroke-dasharray] duration-700" />
+        {/* Skip the arc at 0%: a round line cap would otherwise draw a stray dot. */}
+        {v > 0 && <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={`rgb(var(--${tone}))`} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={`${v * c} ${c}`} className="ring-fill transition-[stroke-dasharray] duration-700" />}
       </svg>
       <span className="relative text-sm font-semibold tabular-nums">{children}</span>
     </div>
@@ -18,7 +19,7 @@ export function Ring({ value, size = 64, stroke = 6, tone = "primary", children,
 export function StatCard({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
     <section className={cn("rounded-2xl border border-border bg-card p-5", className)} aria-label={title}>
-      <h2 className="text-xs font-medium uppercase tracking-wider text-muted">{title}</h2>
+      <h2 className="text-xs font-medium text-muted">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );

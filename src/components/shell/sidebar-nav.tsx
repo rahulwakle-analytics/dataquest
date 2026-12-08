@@ -20,7 +20,7 @@ export function SidebarNav({ viewer, onNavigate }: { viewer: ShellViewer; onNavi
         if (!items.length) return null;
         return (
           <div key={group.label}>
-            <p className="mb-1.5 px-3 text-[11px] font-semibold uppercase tracking-wider text-muted/80">{group.label}</p>
+            <p className="mb-1.5 px-3 text-xs font-medium text-muted/80">{group.label}</p>
             <ul className="flex flex-col gap-0.5">
               {items.map((item) => {
                 const active = isActive(pathname, item);
@@ -33,8 +33,10 @@ export function SidebarNav({ viewer, onNavigate }: { viewer: ShellViewer; onNavi
                       onClick={onNavigate}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "focus-ring group flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                        active ? "bg-primary/10 text-foreground" : "text-muted hover:bg-surface hover:text-foreground",
+                        "focus-ring group relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150",
+                        active
+                          ? "bg-primary/10 text-foreground before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-primary"
+                          : "text-muted hover:bg-surface hover:text-foreground",
                       )}
                     >
                       <item.icon className={cn("size-4 shrink-0", active ? "text-primary" : "text-muted group-hover:text-foreground")} aria-hidden />

@@ -124,7 +124,7 @@ export default function CareerPage() {
               <li key={q.href + q.title}>
                 <Link
                   href={q.href}
-                  className="flex h-full items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                  className="lift flex h-full items-start justify-between gap-3 rounded-xl border border-border bg-card p-4 hover:border-primary/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
                 >
                   <span className="min-w-0">
                     <span className="block text-xs text-muted">{q.topic}</span>
@@ -195,7 +195,7 @@ export default function CareerPage() {
                   { h: "Nice to have", list: r.bonus },
                 ].map((g) => (
                   <div key={g.h} className="mt-4">
-                    <h4 className="text-xs font-semibold uppercase tracking-wide text-muted">{g.h}</h4>
+                    <h4 className="text-xs font-semibold text-muted">{g.h}</h4>
                     <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm leading-relaxed">
                       {g.list.map((x) => (
                         <li key={x}>{x}</li>

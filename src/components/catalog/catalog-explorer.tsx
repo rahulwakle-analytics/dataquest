@@ -68,13 +68,13 @@ export function CatalogExplorer({ subjects, completedByCourse }: { subjects: Sub
       {visible.length === 0 ? (
         <EmptyState title="No courses match" description="Try a different search term or level." action={<button className="text-sm text-primary hover:underline" onClick={() => { setQuery(""); setLevel("all"); }}>Clear filters</button>} />
       ) : (
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="stagger grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((s) => {
             const done = s.courses.reduce((n, c) => n + Math.min(completedByCourse[c.id] ?? 0, c.lessonCount), 0);
             const total = s.courses.reduce((n, c) => n + c.lessonCount, 0);
             return (
               <li key={s.slug}>
-                <Link href={`/courses/${s.slug}`} className="focus-ring group flex h-full flex-col rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/50">
+                <Link href={`/courses/${s.slug}`} className="focus-ring group flex h-full flex-col lift rounded-2xl border border-border bg-card p-5 hover:border-primary/50">
                   <div className="flex items-start gap-4">
                     <SubjectIcon icon={s.icon} accent={s.accent} />
                     <div className="min-w-0">
