@@ -143,7 +143,7 @@ export function ChallengeList({ challenges, basePath, idPrefix, xp, progressLabe
               type="button"
               onClick={() => setStatus(s)}
               aria-pressed={status === s}
-              className={cn("rounded px-2 py-1 capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", status === s ? "bg-primary-strong text-white" : "text-muted hover:text-foreground")}
+              className={cn("rounded px-2 py-1 capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary", status === s ? "bg-primary text-primary-foreground" : "text-muted hover:text-foreground")}
             >
               {s}
             </button>

@@ -6,19 +6,19 @@ import { site } from "@/lib/site";
 export function SiteFooter() {
   const social = site.social.filter((s) => s.href);
   const cols = [
-    { title: "Learn", links: tools.map((t) => ({ label: t.name, href: `/paths/${t.slug}` })) },
+    { title: "Learn", links: tools.map((t) => ({ label: t.name, href: `/courses/${t.slug}` })) },
     {
       title: "Platform",
       links: [
         { label: "Explore Data Analytics", href: "/explore" },
         { label: "Career Roadmap", href: "/roadmap" },
-        { label: "Learning Paths", href: "/paths" },
+        { label: "Explore Courses", href: "/courses" },
         { label: "Practice Lab", href: "/practice" },
         { label: "Dataset Library", href: "/datasets" },
         { label: "Projects", href: "/projects" },
         { label: "Career Centre", href: "/career" },
         { label: "Pricing", href: "/pricing" },
-        { label: "Dashboard", href: "/dashboard" },
+        { label: "Quizzes", href: "/quizzes" },
         { label: "FAQ", href: "/#faq" },
       ],
     },

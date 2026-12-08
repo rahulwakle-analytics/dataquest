@@ -55,7 +55,7 @@ export function ScenarioExplorer({ scenarios }: { scenarios: Scenario[] }) {
                 <span
                   className={cn(
                     "inline-flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-semibold",
-                    i <= stepIndex ? "bg-primary-strong text-white" : "bg-surface text-muted",
+                    i <= stepIndex ? "bg-primary text-primary-foreground" : "bg-surface text-muted",
                   )}
                 >
                   {i + 1}

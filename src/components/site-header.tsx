@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { site } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
-export function SiteHeader() {
+export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   useEffect(() => setOpen(false), [pathname]);
@@ -20,7 +20,7 @@ export function SiteHeader() {
       <div className="container flex h-16 items-center justify-between gap-4">
         <div className="flex items-center gap-6">
           <Logo />
-          <nav aria-label="Main" className="hidden items-center gap-0.5 xl:flex">
+          <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
             {site.nav.map((item) => {
               const active = pathname === item.href || pathname.startsWith(item.href + "/");
               return (
@@ -41,13 +41,24 @@ export function SiteHeader() {
         </div>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild size="sm" className="hidden sm:inline-flex">
-            <Link href="/paths/sql/select">Start Practising Free</Link>
-          </Button>
+          {signedIn ? (
+            <Button asChild size="sm" className="hidden sm:inline-flex">
+              <Link href="/courses">Continue learning</Link>
+            </Button>
+          ) : (
+            <>
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <Link href="/login">Sign in</Link>
+              </Button>
+              <Button asChild size="sm" className="hidden sm:inline-flex">
+                <Link href="/signup">Start learning free</Link>
+              </Button>
+            </>
+          )}
           <Button
             variant="ghost"
             size="icon"
-            className="xl:hidden"
+            className="lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -58,7 +69,7 @@ export function SiteHeader() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background xl:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-border bg-background lg:hidden">
           <div className="container flex flex-col gap-1 py-4">
             {site.nav.map((item) => (
               <Link key={item.href} href={item.href} className="rounded-md px-3 py-3 text-base font-medium hover:bg-surface">
@@ -66,8 +77,13 @@ export function SiteHeader() {
               </Link>
             ))}
             <Button asChild className="mt-2">
-              <Link href="/paths/sql/select">Start Practising Free</Link>
+              <Link href={signedIn ? "/courses" : "/signup"}>{signedIn ? "Continue learning" : "Start learning free"}</Link>
             </Button>
+            {!signedIn && (
+              <Button asChild variant="secondary">
+                <Link href="/login">Sign in</Link>
+              </Button>
+            )}
           </div>
         </nav>
       )}

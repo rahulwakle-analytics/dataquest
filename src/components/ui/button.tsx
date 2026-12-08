@@ -8,12 +8,14 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        primary: "bg-primary-strong text-white shadow-sm hover:bg-primary-strong/90",
+        primary: "bg-primary text-primary-foreground shadow-sm hover:bg-primary/90 active:bg-primary/80",
+        danger: "bg-danger text-white hover:bg-danger/90",
+        outline: "border border-border bg-transparent text-foreground hover:border-primary/60 hover:bg-surface",
         secondary: "border border-border bg-card text-foreground hover:border-primary/60 hover:bg-surface",
         ghost: "text-muted hover:bg-surface hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
-      size: { sm: "h-9 px-3", md: "h-10 px-4", lg: "h-12 px-6 text-base", icon: "h-10 w-10" },
+      size: { xs: "h-8 px-2.5 text-xs", sm: "h-9 px-3", md: "h-10 px-4", lg: "h-12 px-6 text-base", icon: "h-10 w-10" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
