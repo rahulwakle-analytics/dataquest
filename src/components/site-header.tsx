@@ -43,7 +43,7 @@ export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
           <ThemeToggle />
           {signedIn ? (
             <Button asChild size="sm" className="hidden sm:inline-flex">
-              <Link href="/home">Go to dashboard</Link>
+              <Link href="/courses">Continue learning</Link>
             </Button>
           ) : (
             <>
@@ -77,7 +77,7 @@ export function SiteHeader({ signedIn = false }: { signedIn?: boolean }) {
               </Link>
             ))}
             <Button asChild className="mt-2">
-              <Link href={signedIn ? "/home" : "/signup"}>{signedIn ? "Go to dashboard" : "Start learning free"}</Link>
+              <Link href={signedIn ? "/courses" : "/signup"}>{signedIn ? "Continue learning" : "Start learning free"}</Link>
             </Button>
             {!signedIn && (
               <Button asChild variant="secondary">

@@ -1,3 +1,6 @@
+// Every app page reads per-user data or database content, so it renders per request.
+export const dynamic = "force-dynamic";
+
 import { AppChrome } from "@/components/shell/app-chrome";
 import type { ShellViewer } from "@/components/shell/sidebar-nav";
 import { getViewer, isStaffRole } from "@/lib/auth/session";

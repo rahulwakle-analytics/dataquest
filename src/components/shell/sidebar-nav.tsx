@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { isActive, navGroups, type NavItem } from "@/lib/nav";
+import { isActive, isReady, navGroups, type NavItem } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 export type ShellViewer = { displayName: string; avatarUrl: string | null; xp: number; streak: number; isStaff: boolean } | null;
 
 export function visibleItems(items: NavItem[], viewer: ShellViewer) {
-  return items.filter((i) => !i.staff || viewer?.isStaff);
+  return items.filter((i) => isReady(i) && (!i.staff || viewer?.isStaff));
 }
 
 export function SidebarNav({ viewer, onNavigate }: { viewer: ShellViewer; onNavigate?: () => void }) {

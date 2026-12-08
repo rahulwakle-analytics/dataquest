@@ -28,7 +28,7 @@ export default function PythonPracticePage() {
         />
         <p className="mt-8 text-sm text-muted">
           New to Python? Start with the{" "}
-          <Link href="/paths/python" className="font-medium text-primary underline-offset-4 hover:underline">
+          <Link href="/courses/python" className="font-medium text-primary underline-offset-4 hover:underline">
             Python learning path
           </Link>
           . For query practice, try the{" "}

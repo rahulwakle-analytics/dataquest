@@ -1,7 +1,10 @@
 import type { LucideIcon } from "lucide-react";
 import { Award, BookOpen, Bot, Compass, FolderKanban, GraduationCap, Home, ListChecks, MessagesSquare, Shield, Terminal, User } from "lucide-react";
 
-export type NavItem = { label: string; href: string; icon: LucideIcon; auth?: boolean; staff?: boolean; match?: string[] };
+export type NavItem = { label: string; href: string; icon: LucideIcon; auth?: boolean; staff?: boolean; match?: string[]; ready?: boolean };
+
+/** Sections that are not built yet stay hidden rather than linking to an empty page. */
+export const READY = new Set(["/courses", "/quizzes", "/practice", "/projects"]);
 export type NavGroup = { label: string; items: NavItem[] };
 
 /** Main application navigation, grouped so the sidebar stays scannable. */
@@ -47,6 +50,8 @@ export const mobileTabs: NavItem[] = [
   { label: "Quizzes", href: "/quizzes", icon: ListChecks },
   { label: "Profile", href: "/profile", icon: User, auth: true },
 ];
+
+export const isReady = (item: NavItem) => READY.has(item.href);
 
 export function isActive(pathname: string, item: NavItem) {
   const prefixes = item.match ?? [item.href];

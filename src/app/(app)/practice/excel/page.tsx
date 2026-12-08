@@ -42,7 +42,7 @@ export default function ExcelPracticePage() {
 
         <p className="mt-8 text-sm text-muted">
           New to spreadsheets? Start with the{" "}
-          <Link href="/paths/excel" className="font-medium text-primary underline-offset-4 hover:underline">
+          <Link href="/courses/excel" className="font-medium text-primary underline-offset-4 hover:underline">
             Excel learning path
           </Link>
           . For database practice, try the{" "}

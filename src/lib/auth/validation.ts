@@ -20,7 +20,10 @@ export const newPasswordSchema = z
   .refine((v) => v.password === v.confirm, { path: ["confirm"], message: "Passwords do not match" });
 
 /** Only same-site relative paths are allowed as post-login destinations (prevents open redirects). */
-export function safeNext(value: unknown, fallback = "/home"): string {
+/** Where people land after signing in when no destination was requested. */
+export const AFTER_SIGN_IN = "/courses";
+
+export function safeNext(value: unknown, fallback = AFTER_SIGN_IN): string {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return fallback;
   return value;
 }

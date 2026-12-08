@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
-import { isActive, mobileTabs } from "@/lib/nav";
+import { isActive, isReady, mobileTabs } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 import { SidebarNav, type ShellViewer } from "./sidebar-nav";
 import { UserMenu } from "./user-menu";
@@ -95,12 +95,12 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
 
       {/* Mobile tab bar */}
       <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur lg:hidden">
-        <ul className="grid grid-cols-5">
-          {mobileTabs.map((tab) => {
+        <ul className="flex">
+          {mobileTabs.filter(isReady).map((tab) => {
             const active = isActive(pathname, tab);
             const href = tab.auth && !viewer ? `/login?next=${encodeURIComponent(tab.href)}` : tab.href;
             return (
-              <li key={tab.href}>
+              <li key={tab.href} className="flex-1">
                 <Link href={href} aria-current={active ? "page" : undefined} className={cn("focus-ring flex flex-col items-center gap-1 py-2.5 text-[11px] font-medium", active ? "text-primary" : "text-muted")}>
                   <tab.icon className="size-5" aria-hidden />
                   {tab.label}

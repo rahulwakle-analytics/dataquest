@@ -28,7 +28,7 @@ export default function SqlPracticePage() {
         />
         <p className="mt-8 text-sm text-muted">
           New to SQL? Start with the{" "}
-          <Link href="/paths/sql" className="font-medium text-primary underline-offset-4 hover:underline">
+          <Link href="/courses/sql" className="font-medium text-primary underline-offset-4 hover:underline">
             SQL learning path
           </Link>
           . For spreadsheet practice, try the{" "}
