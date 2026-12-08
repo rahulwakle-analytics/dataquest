@@ -6,3 +6,5 @@ out
 next-env.d.ts
 *.tsbuildinfo
 public/duckdb
+test-results/
+playwright-report/

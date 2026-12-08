@@ -32,9 +32,9 @@ export type CourseDetail = {
   quizzes: QuizRef[];
 };
 
-type QuizRow = { id: string; slug: string; title: string; description: string; kind: string; time_limit_seconds: number | null; xp_reward: number; module_id: string | null; lesson_id: string | null; course_id: string | null; quiz_questions: { count: number }[] };
-const toQuiz = (q: QuizRow): QuizRef => ({ id: q.id, slug: q.slug, title: q.title, description: q.description, kind: q.kind, timeLimit: q.time_limit_seconds, xp: q.xp_reward, moduleId: q.module_id, lessonId: q.lesson_id, courseId: q.course_id, questionCount: q.quiz_questions?.[0]?.count ?? 0 });
-const QUIZ_COLS = "id, slug, title, description, kind, time_limit_seconds, xp_reward, module_id, lesson_id, course_id, quiz_questions(count)";
+type QuizRow = { id: string; slug: string; title: string; description: string; kind: string; time_limit_seconds: number | null; xp_reward: number; module_id: string | null; lesson_id: string | null; course_id: string | null; question_count: number };
+const toQuiz = (q: QuizRow): QuizRef => ({ id: q.id, slug: q.slug, title: q.title, description: q.description, kind: q.kind, timeLimit: q.time_limit_seconds, xp: q.xp_reward, moduleId: q.module_id, lessonId: q.lesson_id, courseId: q.course_id, questionCount: q.question_count });
+const QUIZ_COLS = "id, slug, title, description, kind, time_limit_seconds, xp_reward, module_id, lesson_id, course_id, question_count";
 
 export const LEVELS: SkillLevel[] = ["beginner", "intermediate", "advanced"];
 export const LEVEL_LABEL: Record<SkillLevel, string> = { beginner: "Beginner", intermediate: "Intermediate", advanced: "Advanced" };

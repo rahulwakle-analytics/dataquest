@@ -477,3 +477,16 @@ create policy resources_bucket_read on storage.objects for select using (bucket_
 create policy resources_bucket_staff_insert on storage.objects for insert with check (bucket_id = 'resources' and public.is_staff());
 create policy resources_bucket_staff_update on storage.objects for update using (bucket_id = 'resources' and public.is_staff());
 create policy resources_bucket_staff_delete on storage.objects for delete using (bucket_id = 'resources' and public.is_staff());
+
+-- Learners cannot read quiz_questions (it would reveal which questions are in a quiz before an
+-- attempt), so the published question count is kept on the quiz itself.
+alter table public.quizzes add column question_count integer not null default 0;
+create or replace function public.sync_quiz_question_count() returns trigger
+language plpgsql security definer set search_path = public as $$
+begin
+  update public.quizzes q set question_count = (select count(*) from public.quiz_questions qq where qq.quiz_id = q.id)
+   where q.id in (select coalesce(new.quiz_id, old.quiz_id));
+  return null;
+end $$;
+create trigger quiz_questions_count after insert or delete or update on public.quiz_questions
+  for each row execute function public.sync_quiz_question_count();

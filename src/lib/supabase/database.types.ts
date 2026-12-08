@@ -893,6 +893,7 @@ export type Database = {
           lesson_id: string | null;
           module_id: string | null;
           pass_percent: number;
+          question_count: number;
           shuffle_questions: boolean;
           slug: string;
           sort_order: number;
@@ -915,6 +916,7 @@ export type Database = {
           lesson_id?: string | null;
           module_id?: string | null;
           pass_percent?: number;
+          question_count?: number;
           shuffle_questions?: boolean;
           slug: string;
           sort_order?: number;
@@ -936,6 +938,7 @@ export type Database = {
           lesson_id?: string | null;
           module_id?: string | null;
           pass_percent?: number;
+          question_count?: number;
           shuffle_questions?: boolean;
           slug?: string;
           sort_order?: number;
@@ -1169,6 +1172,7 @@ export type Database = {
         Args: { p_amount: number; p_source_id: string; p_source_type: string; p_subject?: string; p_user: string };
         Returns: number;
       };
+      _complete_lesson: { Args: { p_lesson_id: string; uid: string }; Returns: Json };
       _evaluate_achievements: { Args: { p_user: string }; Returns: Json };
       _grade: { Args: { p_question_id: string; p_selected: string[] }; Returns: boolean };
       _log_activity: { Args: { p_href: string; p_kind: string; p_meta?: Json; p_title: string; p_user: string }; Returns: undefined };
