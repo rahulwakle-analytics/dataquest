@@ -78,5 +78,5 @@ export async function updatePassword(_: FormState, form: FormData): Promise<Form
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({ password: parsed.data.password });
   if (error) return { error: friendly(error.message) };
-  redirect("/courses?password=updated");
+  redirect("/home?password=updated");
 }

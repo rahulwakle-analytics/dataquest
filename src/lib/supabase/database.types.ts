@@ -1202,6 +1202,15 @@ export type Database = {
           xp: number;
         }[];
       };
+      get_learning_stats: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_my_metrics: { Args: Record<PropertyKey, never>; Returns: Json };
+      get_subject_xp: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          subject_id: string;
+          xp: number;
+        }[];
+      };
       get_topic_performance: {
         Args: Record<PropertyKey, never>;
         Returns: {

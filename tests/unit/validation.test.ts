@@ -8,7 +8,7 @@ describe("safeNext", () => {
     expect(safeNext("/quizzes/x?y=1")).toBe("/quizzes/x?y=1");
   });
   it("rejects open redirects", () => {
-    for (const bad of ["https://evil.test", "//evil.test", "/\\evil.test", "javascript:alert(1)", 42, null]) expect(safeNext(bad)).toBe("/courses");
+    for (const bad of ["https://evil.test", "//evil.test", "/\\evil.test", "javascript:alert(1)", 42, null]) expect(safeNext(bad)).toBe("/home");
   });
 });
 

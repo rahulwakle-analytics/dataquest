@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChallengeList } from "@/components/practice/challenge-list";
 import { PageHeader } from "@/components/page-header";
-import { sqlChallenges, XP } from "@/content/sql-challenges";
+import { listChallenges, xpMap } from "@/lib/practice/repo";
 
 export const metadata: Metadata = {
   title: "SQL Practice: write and run real queries",
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/practice/sql" },
 };
 
-export default function SqlPracticePage() {
+export default async function SqlPracticePage() {
+  const challenges = await listChallenges("sql");
   return (
     <div className="container py-14 sm:py-20">
       <PageHeader
@@ -20,10 +21,10 @@ export default function SqlPracticePage() {
       />
       <div className="mx-auto mt-10 max-w-3xl">
         <ChallengeList
-          challenges={sqlChallenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
+          challenges={challenges.map(({ slug, title, difficulty, topics }) => ({ slug, title, difficulty, topics }))}
           basePath="/practice/sql"
           idPrefix="practice-sql"
-          xp={XP}
+          xp={xpMap(challenges)}
           progressLabel="SQL challenges solved"
         />
         <p className="mt-8 text-sm text-muted">

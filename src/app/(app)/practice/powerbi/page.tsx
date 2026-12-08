@@ -3,7 +3,8 @@ import { AlertTriangle } from "lucide-react";
 import { PageHeader } from "@/components/page-header";
 import { PowerBiExerciseCard } from "@/components/practice/powerbi-exercise";
 import { PowerBiSummary } from "@/components/practice/powerbi-summary";
-import { challengeId, powerbiExercises, type Category } from "@/content/powerbi-practice";
+import { challengeId, type Category } from "@/content/powerbi-practice";
+import { listChallenges } from "@/lib/practice/repo";
 
 export const metadata: Metadata = {
   title: "Power BI Practice Lab: modelling, DAX and dashboard exercises",
@@ -13,7 +14,8 @@ export const metadata: Metadata = {
 
 const categories: Category[] = ["Data Modelling", "Relationships", "DAX", "Measures vs Columns", "KPI Calculation", "Dashboard Design", "Report Interpretation"];
 
-export default function PowerBiPracticePage() {
+export default async function PowerBiPracticePage() {
+  const exercises = await listChallenges("powerbi");
   return (
     <div className="container py-14 sm:py-20">
       <PageHeader
@@ -32,7 +34,7 @@ export default function PowerBiPracticePage() {
       </div>
 
       <div className="mx-auto mt-8 max-w-3xl">
-        <PowerBiSummary />
+        <PowerBiSummary exercises={exercises.map(({ slug, xp }) => ({ slug, xp }))} />
       </div>
 
       <div className="mx-auto mt-10 max-w-3xl space-y-12">
@@ -42,7 +44,7 @@ export default function PowerBiPracticePage() {
               {cat}
             </h2>
             <div className="space-y-5">
-              {powerbiExercises
+              {exercises
                 .filter((e) => e.category === cat)
                 .map((e) => (
                   <PowerBiExerciseCard key={challengeId(e.slug)} exercise={e} />
