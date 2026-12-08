@@ -232,8 +232,15 @@
   .app-glow {
     display: none;
   }
-  .study-card,
-  pre {
+  html,
+  body {
+    background: #fff !important;
+    color-scheme: light !important;
+  }
+  /* Keep code and short items whole; long lesson cards may flow across pages. */
+  pre,
+  dl > div,
+  li {
     break-inside: avoid;
   }
   h2,
