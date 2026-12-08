@@ -1,4 +1,10 @@
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
 
 export type Database = {
   graphql_public: {
@@ -9,7 +15,15 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      graphql: { Args: { extensions?: Json; operationName?: string; query?: string; variables?: Json }; Returns: Json };
+      graphql: {
+        Args: {
+          extensions?: Json;
+          operationName?: string;
+          query?: string;
+          variables?: Json;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       [_ in never]: never;
@@ -92,6 +106,92 @@ export type Database = {
         Relationships: [
           {
             foreignKeyName: "activity_events_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      ai_conversations: {
+        Row: {
+          created_at: string;
+          id: string;
+          lesson_id: string | null;
+          title: string;
+          updated_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          lesson_id?: string | null;
+          title: string;
+          updated_at?: string;
+          user_id: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          lesson_id?: string | null;
+          title?: string;
+          updated_at?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ai_conversations_lesson_id_fkey";
+            columns: ["lesson_id"];
+            isOneToOne: false;
+            referencedRelation: "lessons";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "ai_conversations_user_id_fkey";
+            columns: ["user_id"];
+            isOneToOne: false;
+            referencedRelation: "profiles";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      ai_messages: {
+        Row: {
+          content: string;
+          conversation_id: string;
+          created_at: string;
+          id: number;
+          role: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          content: string;
+          conversation_id: string;
+          created_at?: string;
+          id?: never;
+          role: string;
+          user_id: string;
+        };
+        Update: {
+          content?: string;
+          conversation_id?: string;
+          created_at?: string;
+          id?: never;
+          role?: string;
+          user_id?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "ai_messages_conversation_id_fkey";
+            columns: ["conversation_id"];
+            isOneToOne: false;
+            referencedRelation: "ai_conversations";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "ai_messages_user_id_fkey";
             columns: ["user_id"];
             isOneToOne: false;
             referencedRelation: "profiles";
@@ -1169,26 +1269,67 @@ export type Database = {
     Functions: {
       _attempt_result: { Args: { p_attempt_id: string }; Returns: Json };
       _award_xp: {
-        Args: { p_amount: number; p_source_id: string; p_source_type: string; p_subject?: string; p_user: string };
+        Args: {
+          p_amount: number;
+          p_source_id: string;
+          p_source_type: string;
+          p_subject?: string;
+          p_user: string;
+        };
         Returns: number;
       };
-      _complete_lesson: { Args: { p_lesson_id: string; uid: string }; Returns: Json };
+      _complete_lesson: {
+        Args: { p_lesson_id: string; uid: string };
+        Returns: Json;
+      };
       _evaluate_achievements: { Args: { p_user: string }; Returns: Json };
-      _grade: { Args: { p_question_id: string; p_selected: string[] }; Returns: boolean };
-      _log_activity: { Args: { p_href: string; p_kind: string; p_meta?: Json; p_title: string; p_user: string }; Returns: undefined };
-      _question_feedback: { Args: { p_question_id: string; p_selected: string[] }; Returns: Json };
-      _quiz_question_payload: { Args: { p_question_ids: string[] }; Returns: Json };
+      _grade: {
+        Args: { p_question_id: string; p_selected: string[] };
+        Returns: boolean;
+      };
+      _log_activity: {
+        Args: {
+          p_href: string;
+          p_kind: string;
+          p_meta?: Json;
+          p_title: string;
+          p_user: string;
+        };
+        Returns: undefined;
+      };
+      _question_feedback: {
+        Args: { p_question_id: string; p_selected: string[] };
+        Returns: Json;
+      };
+      _quiz_question_payload: {
+        Args: { p_question_ids: string[] };
+        Returns: Json;
+      };
       _require_user: { Args: Record<PropertyKey, never>; Returns: string };
       _touch_streak: { Args: { p_user: string }; Returns: undefined };
       _user_metrics: { Args: { p_user: string }; Returns: Json };
       admin_update_user: {
-        Args: { p_role?: Database["public"]["Enums"]["app_role"]; p_suspended?: boolean; p_user_id: string };
+        Args: {
+          p_role?: Database["public"]["Enums"]["app_role"];
+          p_suspended?: boolean;
+          p_user_id: string;
+        };
         Returns: undefined;
       };
-      answer_question: { Args: { p_attempt_id: string; p_option_ids: string[]; p_question_id: string }; Returns: Json };
+      answer_question: {
+        Args: {
+          p_attempt_id: string;
+          p_option_ids: string[];
+          p_question_id: string;
+        };
+        Returns: Json;
+      };
       complete_lesson: { Args: { p_lesson_id: string }; Returns: Json };
       consume_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json };
-      current_role_is: { Args: { roles: Database["public"]["Enums"]["app_role"][] }; Returns: boolean };
+      current_role_is: {
+        Args: { roles: Database["public"]["Enums"]["app_role"][] };
+        Returns: boolean;
+      };
       get_ai_quota: { Args: Record<PropertyKey, never>; Returns: Json };
       get_attempt_result: { Args: { p_attempt_id: string }; Returns: Json };
       get_leaderboard: {
@@ -1226,11 +1367,25 @@ export type Database = {
       };
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean };
       is_staff: { Args: Record<PropertyKey, never>; Returns: boolean };
-      record_challenge_solve: { Args: { p_challenge_id: string }; Returns: Json };
-      start_quiz_attempt: { Args: { p_force_new?: boolean; p_quiz_id: string }; Returns: Json };
+      record_challenge_solve: {
+        Args: { p_challenge_id: string };
+        Returns: Json;
+      };
+      start_quiz_attempt: {
+        Args: { p_force_new?: boolean; p_quiz_id: string };
+        Returns: Json;
+      };
       submit_quiz_attempt: { Args: { p_attempt_id: string }; Returns: Json };
       track_lesson_visit: { Args: { p_lesson_id: string }; Returns: undefined };
-      write_audit_log: { Args: { p_action: string; p_details?: Json; p_entity_id: string; p_entity_type: string }; Returns: undefined };
+      write_audit_log: {
+        Args: {
+          p_action: string;
+          p_details?: Json;
+          p_entity_id: string;
+          p_entity_type: string;
+        };
+        Returns: undefined;
+      };
     };
     Enums: {
       app_role: "learner" | "editor" | "admin";
@@ -1238,7 +1393,14 @@ export type Database = {
       difficulty: "easy" | "medium" | "hard";
       feedback_mode: "instant" | "end";
       plan_tier: "free" | "pro";
-      question_type: "single" | "multiple" | "true_false" | "scenario" | "output_prediction" | "code_interpretation" | "business_case";
+      question_type:
+        | "single"
+        | "multiple"
+        | "true_false"
+        | "scenario"
+        | "output_prediction"
+        | "code_interpretation"
+        | "business_case";
       quiz_kind: "topic" | "chapter" | "final" | "practice" | "interview";
       skill_level: "beginner" | "intermediate" | "advanced";
     };
@@ -1250,7 +1412,10 @@ export type Database = {
 
 type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">;
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">];
+type DefaultSchema = DatabaseWithoutInternals[Extract<
+  keyof Database,
+  "public"
+>];
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
@@ -1262,15 +1427,19 @@ export type Tables<
     ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
         DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
       DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R;
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
-    ? (DefaultSchema["Tables"] & DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R;
       }
       ? R
@@ -1278,13 +1447,17 @@ export type Tables<
     : never;
 
 export type TablesInsert<
-  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I;
     }
@@ -1299,13 +1472,17 @@ export type TablesInsert<
     : never;
 
 export type TablesUpdate<
-  DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaTableNameOrOptions extends
+    | keyof DefaultSchema["Tables"]
+    | { schema: keyof DatabaseWithoutInternals },
   TableName extends DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
     : never = never,
-> = DefaultSchemaTableNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaTableNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U;
     }
@@ -1320,26 +1497,34 @@ export type TablesUpdate<
     : never;
 
 export type Enums<
-  DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"] | { schema: keyof DatabaseWithoutInternals },
+  DefaultSchemaEnumNameOrOptions extends
+    | keyof DefaultSchema["Enums"]
+    | { schema: keyof DatabaseWithoutInternals },
   EnumName extends DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
     : never = never,
-> = DefaultSchemaEnumNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = DefaultSchemaEnumNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
   : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
     ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never;
 
 export type CompositeTypes<
-  PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"] | { schema: keyof DatabaseWithoutInternals },
+  PublicCompositeTypeNameOrOptions extends
+    | keyof DefaultSchema["CompositeTypes"]
+    | { schema: keyof DatabaseWithoutInternals },
   CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals;
   }
     ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
     : never = never,
-> = PublicCompositeTypeNameOrOptions extends { schema: keyof DatabaseWithoutInternals }
+> = PublicCompositeTypeNameOrOptions extends {
+  schema: keyof DatabaseWithoutInternals;
+}
   ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
   : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
     ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
@@ -1356,7 +1541,15 @@ export const Constants = {
       difficulty: ["easy", "medium", "hard"],
       feedback_mode: ["instant", "end"],
       plan_tier: ["free", "pro"],
-      question_type: ["single", "multiple", "true_false", "scenario", "output_prediction", "code_interpretation", "business_case"],
+      question_type: [
+        "single",
+        "multiple",
+        "true_false",
+        "scenario",
+        "output_prediction",
+        "code_interpretation",
+        "business_case",
+      ],
       quiz_kind: ["topic", "chapter", "final", "practice", "interview"],
       skill_level: ["beginner", "intermediate", "advanced"],
     },
