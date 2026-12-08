@@ -86,7 +86,7 @@ Not built yet: accounts and synced progress (Supabase), payments, admin CMS, ana
 and stronger roadmap completion rules for non-lesson stages that have no gradable content yet (Statistics,
 Interview Prep, Job Readiness). Nothing in the UI claims these are live.
 
-**DataQuest V5 (in progress).** The brief asks for ~500 challenges across SQL/Excel/Power BI/Python/Statistics, a
+**Analyst Forge V5 (in progress).** The brief asks for ~500 challenges across SQL/Excel/Power BI/Python/Statistics, a
 browser-based Python/pandas environment, a much larger dataset library, study plans, and a unified learner
 profile with achievement badges — explicitly in milestones, each reported on before the next starts.
 

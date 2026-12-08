@@ -76,7 +76,7 @@ export default async function HomePage() {
       ))}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-sm text-muted">{isNew ? "Welcome to DataQuest" : "Welcome back"}</p>
+          <p className="text-sm text-muted">{isNew ? "Welcome to Analyst Forge" : "Welcome back"}</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{isNew ? `Let's get started, ${firstName}` : `Good to see you, ${firstName}`}</h1>
         </div>
         <Link href="/achievements" className="focus-ring flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 hover:border-primary/50">

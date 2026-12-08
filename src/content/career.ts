@@ -268,7 +268,7 @@ export const roadmap: RoadmapStage[] = [
     ],
     practice: { label: "Core Functions exercises (averages, counts, spread)", href: "/paths/excel/core-functions#practice" },
     project: { label: "E-commerce Performance", href: "/projects#e-commerce-performance" },
-    note: "DataQuest lessons for statistics are not written yet. Use this as a study checklist and tick topics off as you cover them elsewhere.",
+    note: "Work through the Statistics courses, then use this as a checklist to confirm you have covered each topic.",
   },
   {
     id: "power-bi",

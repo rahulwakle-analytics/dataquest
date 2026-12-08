@@ -1,6 +1,6 @@
 "use client";
 
-import { startTransition, useActionState, useState, useTransition } from "react";
+import { startTransition, useActionState, useEffect, useState, useTransition } from "react";
 import { Loader2 } from "lucide-react";
 import { FormAlert } from "@/components/forms/field";
 import { Button } from "@/components/ui/button";
@@ -45,9 +45,9 @@ export function PublishToggle({ table, id, published, label }: { table: string; 
   );
 }
 
-function Submit({ children, pending }: { children: React.ReactNode; pending: boolean }) {
+function Submit({ children, pending, ready }: { children: React.ReactNode; pending: boolean; ready: boolean }) {
   return (
-    <Button type="submit" size="sm" disabled={pending}>
+    <Button type="submit" size="sm" disabled={pending || !ready}>
       {pending && <Loader2 className="size-4 animate-spin" aria-hidden="true" />} {children}
     </Button>
   );
@@ -56,6 +56,8 @@ function Submit({ children, pending }: { children: React.ReactNode; pending: boo
 /**
  * A server-action form with an accessible result message. It submits through a transition instead
  * of the form's action attribute, so React does not clear what the admin typed when a save fails.
+ * The submit button stays disabled until the page has hydrated: before that, a click would fall back
+ * to a native submit that loses the input.
  */
 export function AdminForm({
   action,
@@ -71,8 +73,11 @@ export function AdminForm({
   resetOnSuccess?: boolean;
 }) {
   const [state, formAction, pending] = useActionState(action, null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   return (
     <form
+      method="post"
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
@@ -81,7 +86,7 @@ export function AdminForm({
       className={cn("space-y-4", className)} key={resetOnSuccess && state?.ok ? state.id ?? state.message : undefined}>
       {children}
       {state && <FormAlert tone={state.ok ? "success" : "error"}>{state.ok ? state.message : state.error}</FormAlert>}
-      <Submit pending={pending}>{submitLabel}</Submit>
+      <Submit pending={pending} ready={ready}>{submitLabel}</Submit>
     </form>
   );
 }

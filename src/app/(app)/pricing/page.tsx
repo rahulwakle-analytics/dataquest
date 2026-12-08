@@ -3,7 +3,7 @@ import { PricingTable } from "@/components/pricing-table";
 
 export const metadata: Metadata = {
   title: "Pricing",
-  description: "DataQuest is free to start. See what the Free and Pro plans include.",
+  description: "Analyst Forge is free to start. See what the Free and Pro plans include.",
   alternates: { canonical: "/pricing" },
 };
 
