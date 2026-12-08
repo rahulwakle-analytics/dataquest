@@ -26,7 +26,7 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
   return (
     <div className="flex min-h-screen">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-surface/40 lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-border bg-surface/40 lg:flex print:hidden">
         <div className="flex h-16 items-center px-5">
           <Logo />
         </div>
@@ -54,7 +54,7 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 flex h-16 items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-40 flex h-16 print:hidden items-center gap-3 border-b border-border bg-background/85 px-4 backdrop-blur sm:px-6">
           <Button variant="ghost" size="icon" className="lg:hidden" aria-label="Open navigation" aria-expanded={open} onClick={() => setOpen(true)}>
             <Menu />
           </Button>
@@ -95,7 +95,7 @@ export function AppChrome({ viewer, children }: { viewer: ShellViewer; children:
       </div>
 
       {/* Mobile tab bar */}
-      <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur lg:hidden">
+      <nav aria-label="Quick" className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-border bg-background/95 backdrop-blur lg:hidden">
         <ul className="flex">
           {mobileTabs.filter(isReady).map((tab) => {
             const active = isActive(pathname, tab);

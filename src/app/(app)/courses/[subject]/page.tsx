@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRight, ChevronRight, Download, Terminal } from "lucide-react";
+import { ArrowRight, ChevronRight, Download, NotebookText, Terminal } from "lucide-react";
 import { QuizCard } from "@/components/catalog/quiz-card";
 import { SubjectIcon } from "@/components/catalog/subject-icon";
 import { PageShell } from "@/components/page-shell";
@@ -137,6 +137,14 @@ export default async function SubjectPage({ params }: Props) {
         </div>
 
         <aside className="flex flex-col gap-8">
+          <section className="rounded-2xl border border-border bg-card p-5">
+            <NotebookText className="mb-3 size-5 text-primary" aria-hidden />
+            <h2 className="font-medium">Study notes</h2>
+            <p className="mt-1 text-sm text-muted">Revision notes, a cheat sheet and a glossary from every {subject.name} lesson, ready to print.</p>
+            <Button asChild variant="secondary" size="sm" className="mt-4">
+              <Link href={`/study/${subject.slug}`}>Open study notes</Link>
+            </Button>
+          </section>
           {finals.length > 0 && (
             <section>
               <h2 className="mb-3 text-sm font-semibold text-muted">Final assessment</h2>

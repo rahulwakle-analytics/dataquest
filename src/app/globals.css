@@ -209,3 +209,39 @@
     transform: none;
   }
 }
+
+/* ---------- Print ----------
+   Study notes (and any page) print on white paper with dark text, without the app chrome. */
+@media print {
+  :root,
+  .dark {
+    --bg: 255 255 255;
+    --surface: 246 248 250;
+    --card: 255 255 255;
+    --elevated: 255 255 255;
+    --border: 214 220 228;
+    --fg: 15 23 42;
+    --muted: 71 85 105;
+    --primary: 13 118 122;
+    --success: 22 101 52;
+    --warning: 146 64 14;
+    --danger: 185 28 28;
+    --violet: 109 40 217;
+    color-scheme: light;
+  }
+  .app-glow {
+    display: none;
+  }
+  .study-card,
+  pre {
+    break-inside: avoid;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  a {
+    text-decoration: none;
+  }
+}
