@@ -83,7 +83,7 @@ export function ChallengeList({ challenges, basePath, idPrefix, xp, progressLabe
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2">
         {daily && (
-          <Link href={`${basePath}/${daily.slug}`} className="group flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-4 transition-colors hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <Link href={`${basePath}/${daily.slug}`} className="group flex items-center gap-3 lift rounded-2xl border border-primary/30 bg-primary/5 p-4 hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
             <Sparkles className="size-5 shrink-0 text-primary" aria-hidden="true" />
             <span className="min-w-0 flex-1">
               <span className="block text-xs font-medium uppercase tracking-wide text-primary">Challenge of the day</span>
@@ -99,7 +99,7 @@ export function ChallengeList({ challenges, basePath, idPrefix, xp, progressLabe
 
       {recent.length > 0 && (
         <div className="mt-6">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-muted">
+          <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-muted">
             <History className="size-3.5" /> Recently viewed
           </p>
           <div className="flex flex-wrap gap-2">

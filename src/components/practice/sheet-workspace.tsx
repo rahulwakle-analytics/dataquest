@@ -71,7 +71,7 @@ export function SheetWorkspace({ challenge, next }: { challenge: SheetChallenge;
           {challenge.scenario}
         </p>
         <p className="mt-3 leading-relaxed">{challenge.task}</p>
-        <h2 className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Cells to fill</h2>
+        <h2 className="mt-5 text-xs font-semibold text-muted">Cells to fill</h2>
         <p className="mt-1.5 flex flex-wrap gap-1.5">
           {challenge.targets.map((t) => (
             <code key={t} className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[12.5px]">

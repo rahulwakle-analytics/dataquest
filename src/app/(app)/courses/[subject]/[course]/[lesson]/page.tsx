@@ -6,6 +6,8 @@ import { Reveal } from "@/components/career/reveal";
 import { CodeBlock } from "@/components/learn/code-block";
 import { PracticeQuestion } from "@/components/learn/practice-question";
 import { BookmarkButtons, CompletionPanel, TrackVisit } from "@/components/lesson/lesson-actions";
+import { ReadingProgress } from "@/components/lesson/reading-progress";
+import { TocSpy } from "@/components/lesson/toc-spy";
 import { SheetExercise } from "@/components/practice/sheet-exercise";
 import { SheetPlayground } from "@/components/practice/sheet-playground";
 import { TableExercise } from "@/components/practice/table-exercise";
@@ -89,7 +91,7 @@ export default async function LessonPage({ params }: Props) {
           <nav aria-label="Course lessons" className="flex flex-col gap-5">
             {course.modules.map((m) => (
               <div key={m.id}>
-                <p className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-muted/80">{m.title}</p>
+                <p className="mb-1.5 text-xs font-semibold text-muted/80">{m.title}</p>
                 <ul className="flex flex-col gap-0.5">
                   {m.lessons.map((l) => (
                     <li key={l.id}>
@@ -110,7 +112,8 @@ export default async function LessonPage({ params }: Props) {
         </div>
       </aside>
 
-      <article className="min-w-0">
+      <ReadingProgress targetId="lesson-article" />
+      <article id="lesson-article" className="min-w-0">
         <nav aria-label="Breadcrumb" className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-muted">
           <Link href={`/courses/${subject}`} className="hover:text-foreground">
             {course.subject.name}
@@ -312,7 +315,7 @@ export default async function LessonPage({ params }: Props) {
 
         <nav aria-label="Lesson navigation" className="mt-12 grid gap-3 border-t border-border pt-6 sm:grid-cols-2">
           {prev ? (
-            <Link href={prev.href} className="focus-ring group rounded-xl border border-border p-4 hover:border-primary/50">
+            <Link href={prev.href} className="focus-ring group lift rounded-xl border border-border p-4 hover:border-primary/50">
               <span className="flex items-center gap-1 text-xs text-muted">
                 <ArrowLeft className="size-3" aria-hidden /> Previous
               </span>
@@ -322,7 +325,7 @@ export default async function LessonPage({ params }: Props) {
             <span />
           )}
           {next ? (
-            <Link href={next.href} className="focus-ring group rounded-xl border border-border p-4 text-right hover:border-primary/50">
+            <Link href={next.href} className="focus-ring group lift rounded-xl border border-border p-4 text-right hover:border-primary/50">
               <span className="flex items-center justify-end gap-1 text-xs text-muted">
                 Next <ArrowRight className="size-3" aria-hidden />
               </span>
@@ -339,16 +342,8 @@ export default async function LessonPage({ params }: Props) {
       {/* On this page */}
       <aside className="hidden xl:block">
         <nav aria-label="On this page" className="sticky top-24">
-          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted/80">On this page</p>
-          <ul className="flex flex-col gap-1 text-sm">
-            {toc.map((t) => (
-              <li key={t.id}>
-                <a href={`#${t.id}`} className="text-muted hover:text-foreground">
-                  {t.label}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <p className="mb-3 text-xs font-medium text-muted">On this page</p>
+          <TocSpy items={toc.map(({ id, label }) => ({ id, label }))} />
           {topicQuiz && (
             <Link href={`/quizzes/${topicQuiz.slug}`} className="mt-4 inline-block text-sm font-medium text-primary hover:underline">
               Take the topic quiz

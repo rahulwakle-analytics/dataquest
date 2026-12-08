@@ -259,7 +259,7 @@ export function ProductPreview() {
               revenue for each region, counting completed orders only, with the strongest region first.
             </p>
             <div>
-              <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted">Table: orders</p>
+              <p className="mb-2 text-xs font-medium text-muted">Table: orders</p>
               <ResultTable rows={ORDERS} />
             </div>
           </div>
@@ -300,7 +300,7 @@ export function ProductPreview() {
             <div aria-live="polite" className="space-y-3">
               {output ? (
                 <>
-                  <p className="text-xs font-medium uppercase tracking-wide text-muted">Output · {output.length} rows</p>
+                  <p className="text-xs font-medium text-muted">Output · {output.length} rows</p>
                   <ResultTable rows={output} />
                 </>
               ) : (

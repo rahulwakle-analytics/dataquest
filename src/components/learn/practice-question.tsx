@@ -24,7 +24,7 @@ export function PracticeQuestion({ index, lang, question }: Props) {
       </div>
       <p className="mt-2 leading-relaxed text-muted">{question.prompt}</p>
 
-      <label htmlFor={id} className="mt-4 block text-xs font-medium uppercase tracking-wide text-muted">
+      <label htmlFor={id} className="mt-4 block text-xs font-medium text-muted">
         Your answer
       </label>
       <textarea

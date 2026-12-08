@@ -46,7 +46,7 @@ export function QuestionBank({ questions }: { questions: InterviewQuestion[] }) 
       <ul className="mt-3 space-y-3">
         {shown.map((q) => (
           <li key={q.q} className="rounded-xl border border-border bg-card p-5">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">{q.category}</p>
+            <p className="text-xs font-medium text-muted">{q.category}</p>
             <p className="mt-1 font-medium">{q.q}</p>
             <div className="mt-3">
               <Reveal label="what a good answer covers">

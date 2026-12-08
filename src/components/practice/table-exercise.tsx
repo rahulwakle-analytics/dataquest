@@ -95,7 +95,7 @@ export function TableExercise({ topicId, index, question: q }: Props) {
 
       <div className="mt-4 grid gap-3 lg:grid-cols-2">
         <fieldset className="min-w-0 rounded-lg border border-border bg-surface/60 p-3">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted">Sort</legend>
+          <legend className="px-1 text-xs font-semibold text-muted">Sort</legend>
           <div className="space-y-2">
             {sort.length === 0 && <p className="text-sm text-muted">No sort applied.</p>}
             {sort.map((l, i) => (
@@ -124,7 +124,7 @@ export function TableExercise({ topicId, index, question: q }: Props) {
         </fieldset>
 
         <fieldset className="min-w-0 rounded-lg border border-border bg-surface/60 p-3">
-          <legend className="px-1 text-xs font-semibold uppercase tracking-wide text-muted">Filter</legend>
+          <legend className="px-1 text-xs font-semibold text-muted">Filter</legend>
           <div className="space-y-2">
             {filters.length === 0 && <p className="text-sm text-muted">No filters applied.</p>}
             {filters.map((f, i) => {

@@ -22,10 +22,10 @@ export default function DatasetsPage() {
       <p className="mx-auto mt-6 max-w-2xl rounded-xl border border-border bg-surface px-4 py-3 text-center text-sm text-muted">
         These are synthetic datasets generated for practice. The companies and people in them are not real, but the relationships between columns behave as they do in real business data.
       </p>
-      <div className="mt-10 grid gap-5 md:grid-cols-2">
+      <div className="stagger mt-10 grid gap-5 md:grid-cols-2">
         {datasets.map((d) => (
           <Link key={d.slug} href={`/datasets/${d.slug}`} className="group focus-visible:outline-none">
-            <Card className="flex h-full flex-col p-6 transition-colors duration-200 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+            <Card className="lift-child flex h-full flex-col p-6 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
               <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                 <Database className="size-5" aria-hidden="true" />
               </span>

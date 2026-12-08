@@ -1,12 +1,15 @@
 import { legacyCourses } from "../legacy";
 import type { CourseSeed, ModuleSeed, QuestionSeed, SubjectSeed } from "../seed-types";
 import { analyticsFundamentals } from "./analytics-fundamentals";
+import { analyticsAdvanced, analyticsIntermediate } from "./analytics-fundamentals-advanced";
 import { businessAnalytics } from "./business-analytics";
+import { businessAdvanced, businessIntermediate } from "./business-analytics-advanced";
 import { dataVisualization } from "./data-visualization";
 import { dataVizAdvanced, dataVizIntermediate } from "./data-visualization-advanced";
 import { excelCourses } from "./excel";
 import { excelAdvanced } from "./excel-advanced";
 import { interviewPrep } from "./interview-prep";
+import { interviewAdvanced, interviewIntermediateModules } from "./interview-prep-advanced";
 import { powerBiCourses } from "./power-bi";
 import { powerBiAdvanced, powerBiIntermediateModules } from "./power-bi-advanced";
 import { pythonCourses } from "./python";
@@ -36,7 +39,7 @@ export const subjects: SubjectSeed[] = [
       icon: "compass",
       accent: "teal",
     },
-    analyticsFundamentals,
+    [...analyticsFundamentals, analyticsIntermediate, analyticsAdvanced],
   ),
   meta(
     {
@@ -129,7 +132,7 @@ export const subjects: SubjectSeed[] = [
       icon: "briefcase",
       accent: "green",
     },
-    businessAnalytics,
+    [...businessAnalytics, businessIntermediate, businessAdvanced],
   ),
   meta(
     {
@@ -140,6 +143,6 @@ export const subjects: SubjectSeed[] = [
       icon: "mic",
       accent: "amber",
     },
-    interviewPrep,
+    [...extend(interviewPrep, "intermediate", interviewIntermediateModules), interviewAdvanced],
   ),
 ];

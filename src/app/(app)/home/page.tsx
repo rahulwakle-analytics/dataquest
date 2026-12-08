@@ -79,7 +79,7 @@ export default async function HomePage() {
           <p className="text-sm text-muted">{isNew ? "Welcome to Analyst Forge" : "Welcome back"}</p>
           <h1 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">{isNew ? `Let's get started, ${firstName}` : `Good to see you, ${firstName}`}</h1>
         </div>
-        <Link href="/achievements" className="focus-ring flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3 hover:border-primary/50">
+        <Link href="/achievements" className="focus-ring flex items-center gap-3 lift rounded-2xl border border-border bg-card px-4 py-3 hover:border-primary/50">
           <span className="grid size-10 place-items-center rounded-xl bg-primary/10 text-sm font-bold text-primary">{lvl.level}</span>
           <span className="min-w-40">
             <span className="flex justify-between text-sm">
@@ -138,7 +138,7 @@ export default async function HomePage() {
       ) : null}
 
       {/* Stats */}
-      <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="stagger mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard title="Learning streak">
           <div className="flex items-center gap-3">
             <Flame className={cn("size-8", stats.streak > 0 ? "text-warning" : "text-muted/50")} aria-hidden />
@@ -347,7 +347,7 @@ export default async function HomePage() {
             )}
           </Panel>
 
-          <Link href="/achievements" className="focus-ring flex items-center justify-between rounded-2xl border border-border bg-card p-5 text-sm hover:border-primary/50">
+          <Link href="/achievements" className="focus-ring flex items-center justify-between lift rounded-2xl border border-border bg-card p-5 text-sm hover:border-primary/50">
             <span>
               <span className="font-medium">Achievements and leaderboard</span>
               <span className="block text-muted">See your badges, skill levels and this week's ranking.</span>
