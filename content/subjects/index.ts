@@ -4,9 +4,12 @@ import { analyticsFundamentals } from "./analytics-fundamentals";
 import { businessAnalytics } from "./business-analytics";
 import { dataVisualization } from "./data-visualization";
 import { excelCourses } from "./excel";
+import { excelAdvanced } from "./excel-advanced";
 import { interviewPrep } from "./interview-prep";
 import { powerBiCourses } from "./power-bi";
+import { powerBiAdvanced, powerBiIntermediateModules } from "./power-bi-advanced";
 import { pythonCourses } from "./python";
+import { pythonAdvanced } from "./python-advanced";
 import { sqlFinalQuestions } from "./sql";
 import { statistics } from "./statistics";
 import { tableauCourses } from "./tableau";
@@ -37,7 +40,7 @@ export const subjects: SubjectSeed[] = [
       icon: "sheet",
       accent: "green",
     },
-    [...legacyCourses("excel"), ...excelCourses],
+    [...legacyCourses("excel"), ...excelCourses, excelAdvanced],
   ),
   meta(
     {
@@ -60,7 +63,11 @@ export const subjects: SubjectSeed[] = [
       icon: "bar-chart",
       accent: "amber",
     },
-    [...legacyCourses("power-bi"), ...powerBiCourses],
+    [
+      ...legacyCourses("power-bi"),
+      ...powerBiCourses.map((c) => (c.level === "intermediate" ? { ...c, modules: [...c.modules, ...powerBiIntermediateModules] } : c)),
+      powerBiAdvanced,
+    ],
   ),
   meta(
     {
@@ -71,7 +78,7 @@ export const subjects: SubjectSeed[] = [
       icon: "code",
       accent: "blue",
     },
-    [...legacyCourses("python"), ...pythonCourses],
+    [...legacyCourses("python"), ...pythonCourses, pythonAdvanced],
   ),
   meta(
     {
