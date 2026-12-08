@@ -12,7 +12,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,9 +22,33 @@ jobs:
       - run: npm ci
       - name: Typecheck
         run: npm run typecheck
-      - name: Verify content (1,100+ checks)
+      - name: Verify practice content (1,100+ checks)
         run: npm run verify
+      - name: Seed SQL is generated from content/
+        run: npm run seed:check
+      - name: Unit tests
+        run: npm test -- --exclude "tests/integration/**"
       - name: Production build
         run: npm run build
         env:
           NEXT_PUBLIC_SITE_URL: https://dataquest-zeta.vercel.app
+
+  database:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - name: Start Supabase and apply migrations + seed
+        run: supabase start -x edge-runtime,logflare,vector,imgproxy,supavisor,realtime,studio
+      - name: RLS, quiz grading and XP integration tests
+        run: |
+          eval "$(supabase status -o env | sed 's/^/export /')"
+          SUPABASE_TEST_URL="$API_URL" SUPABASE_TEST_ANON_KEY="$ANON_KEY" SUPABASE_TEST_SERVICE_KEY="$SERVICE_ROLE_KEY" npm run test:integration

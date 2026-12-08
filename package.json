@@ -10,7 +10,13 @@
     "verify": "tsx scripts/verify-content.ts",
     "predev": "node scripts/copy-duckdb.mjs",
     "prebuild": "node scripts/copy-duckdb.mjs",
-    "datasets": "node scripts/generate-datasets.mjs"
+    "datasets": "node scripts/generate-datasets.mjs",
+    "test": "vitest run",
+    "test:integration": "vitest run tests/integration",
+    "test:e2e": "playwright test",
+    "seed:build": "tsx scripts/seed/build-seed.ts",
+    "seed:check": "tsx scripts/seed/build-seed.ts --check",
+    "db:types": "supabase gen types typescript --local > src/lib/supabase/database.types.ts"
   },
   "dependencies": {
     "@codemirror/lang-python": "^6.2.1",
