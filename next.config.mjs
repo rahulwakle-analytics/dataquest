@@ -22,7 +22,7 @@ const nextConfig = {
     return [
       { source: "/paths", destination: "/courses", permanent: true },
       { source: "/paths/:tool", destination: "/courses/:tool", permanent: true },
-      { source: "/dashboard", destination: "/courses", permanent: false },
+      { source: "/dashboard", destination: "/home", permanent: true },
     ];
   },
   async headers() {

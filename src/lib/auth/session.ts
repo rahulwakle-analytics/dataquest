@@ -33,7 +33,7 @@ export const isStaffRole = (role: Profile["role"]) => role === "editor" || role 
 /** Server-side authorization for the admin area. Hiding the link is never the only check. */
 export async function requireStaff(): Promise<Viewer> {
   const viewer = await requireViewer("/admin");
-  if (!isStaffRole(viewer.profile.role)) redirect("/courses?denied=admin");
+  if (!isStaffRole(viewer.profile.role)) redirect("/home?denied=admin");
   return viewer;
 }
 

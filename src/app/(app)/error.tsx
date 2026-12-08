@@ -19,7 +19,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
       <p className="mt-2 text-sm text-muted">
         {notConfigured
           ? "This deployment has no database configured, so courses and progress cannot load. The practice playgrounds still work."
-          : "We could not load this page. Your progress is safe. Try again, or go back to the course catalogue."}
+          : "We could not load this page. Your progress is safe. Try again, or go back to your dashboard."}
       </p>
       <div className="mt-6 flex gap-2">
         {!notConfigured && (
@@ -28,7 +28,7 @@ export default function AppError({ error, reset }: { error: Error & { digest?: s
           </Button>
         )}
         <Button asChild variant="secondary">
-          <Link href={notConfigured ? "/practice" : "/courses"}>{notConfigured ? "Open the practice lab" : "Back to courses"}</Link>
+          <Link href={notConfigured ? "/practice" : "/home"}>{notConfigured ? "Open the practice lab" : "Go to dashboard"}</Link>
         </Button>
       </div>
       {error.digest && <p className="mt-6 font-mono text-xs text-muted">Reference: {error.digest}</p>}

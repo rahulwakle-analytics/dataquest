@@ -21,7 +21,7 @@ export const newPasswordSchema = z
 
 /** Only same-site relative paths are allowed as post-login destinations (prevents open redirects). */
 /** Where people land after signing in when no destination was requested. */
-export const AFTER_SIGN_IN = "/courses";
+export const AFTER_SIGN_IN = "/home";
 
 export function safeNext(value: unknown, fallback = AFTER_SIGN_IN): string {
   if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") || value.startsWith("/\\")) return fallback;
