@@ -92,3 +92,8 @@ export function mc(
     ...rest,
   };
 }
+
+/** Shorthand for a multiple-select question. Each option is [label, isCorrect]. */
+export function ms(prompt: string, options: [string, boolean][], explanation: string, extra: Partial<QuestionSeed> = {}): QuestionSeed {
+  return { type: "multiple", prompt, options: options.map(([label, correct]) => ({ label, correct })), explanation, ...extra };
+}
