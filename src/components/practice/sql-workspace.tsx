@@ -165,7 +165,7 @@ export function SqlWorkspace({ challenge, tables, next }: Props) {
           {challenge.scenario}
         </p>
         <p className="mt-3 leading-relaxed">{challenge.task}</p>
-        <h2 className="mt-5 text-xs font-semibold uppercase tracking-wide text-muted">Expected columns, in this order</h2>
+        <h2 className="mt-5 text-xs font-semibold text-muted">Expected columns, in this order</h2>
         <p className="mt-1.5 flex flex-wrap gap-1.5">
           {challenge.columns.map((c) => (
             <code key={c} className="rounded-md border border-border bg-surface px-2 py-0.5 font-mono text-[12.5px]">

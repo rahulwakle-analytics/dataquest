@@ -233,7 +233,7 @@ export function QuizPlayer({ session, exitHref }: { session: AttemptSession; exi
                 disabled={Boolean(fb) || submitting}
                 onClick={() => choose(o.id)}
                 className={cn(
-                  "focus-ring group flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-colors disabled:cursor-default",
+                  "focus-ring group flex w-full items-start gap-3 rounded-xl border p-4 text-left transition-[color,background-color,border-color,opacity,transform] duration-150 enabled:active:scale-[0.99] disabled:cursor-default",
                   !fb && (isSel ? "border-primary bg-primary/10" : "border-border bg-card hover:border-primary/50 hover:bg-surface"),
                   fb && isRight && "border-success/50 bg-success/10",
                   isWrongPick && "border-danger/50 bg-danger/10",

@@ -101,12 +101,12 @@ export default async function SubjectPage({ params }: Props) {
                 {courses.length === 0 ? (
                   <p className="rounded-xl border border-dashed border-border px-4 py-5 text-sm text-muted">{LEVEL_LABEL[level]} courses for {subject.name} are being written and are not published yet.</p>
                 ) : (
-                  <ul className="flex flex-col gap-3">
+                  <ul className="stagger flex flex-col gap-3">
                     {courses.map((c) => {
                       const n = Math.min(doneByCourse[c.id] ?? 0, c.lessonCount);
                       return (
                         <li key={c.id}>
-                          <Link href={`/courses/${subject.slug}/${c.slug}`} className="focus-ring group flex flex-col gap-3 rounded-xl border border-border bg-card p-4 transition-colors hover:border-primary/50 sm:flex-row sm:items-center">
+                          <Link href={`/courses/${subject.slug}/${c.slug}`} className="focus-ring group flex flex-col gap-3 lift rounded-xl border border-border bg-card p-4 hover:border-primary/50 sm:flex-row sm:items-center">
                             <div className="min-w-0 flex-1">
                               <p className="font-medium group-hover:text-primary">{c.title}</p>
                               <p className="mt-0.5 text-xs text-muted">
@@ -139,7 +139,7 @@ export default async function SubjectPage({ params }: Props) {
         <aside className="flex flex-col gap-8">
           {finals.length > 0 && (
             <section>
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">Final assessment</h2>
+              <h2 className="mb-3 text-sm font-semibold text-muted">Final assessment</h2>
               <div className="flex flex-col gap-2">
                 {finals.map((q) => (
                   <QuizCard key={q.id} quiz={q} passed={passed.has(q.id)} compact />
@@ -149,7 +149,7 @@ export default async function SubjectPage({ params }: Props) {
           )}
           {chapters.length > 0 && (
             <section>
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">Chapter tests</h2>
+              <h2 className="mb-3 text-sm font-semibold text-muted">Chapter tests</h2>
               <div className="flex flex-col gap-2">
                 {chapters.map((q) => (
                   <QuizCard key={q.id} quiz={q} passed={passed.has(q.id)} compact />
@@ -169,7 +169,7 @@ export default async function SubjectPage({ params }: Props) {
           )}
           {resources.length > 0 && (
             <section>
-              <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">Datasets and resources</h2>
+              <h2 className="mb-3 text-sm font-semibold text-muted">Datasets and resources</h2>
               <ul className="flex flex-col gap-1">
                 {resources.map((r) => (
                   <li key={r.id}>

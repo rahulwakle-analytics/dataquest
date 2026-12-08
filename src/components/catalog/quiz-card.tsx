@@ -9,7 +9,7 @@ export const QUIZ_KIND_LABEL: Record<string, string> = { topic: "Topic quiz", ch
 export function QuizCard({ quiz, passed, compact }: { quiz: QuizRef; passed?: boolean; compact?: boolean }) {
   const Icon = quiz.kind === "final" ? Trophy : ListChecks;
   return (
-    <Link href={`/quizzes/${quiz.slug}`} className={cn("focus-ring group flex items-start gap-3 rounded-xl border border-border bg-card transition-colors hover:border-primary/50", compact ? "p-3" : "p-4")}>
+    <Link href={`/quizzes/${quiz.slug}`} className={cn("focus-ring group flex items-start gap-3 lift rounded-xl border border-border bg-card hover:border-primary/50", compact ? "p-3" : "p-4")}>
       <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", quiz.kind === "final" ? "bg-warning/10 text-warning" : "bg-primary/10 text-primary")}>
         <Icon className="size-4" aria-hidden />
       </span>

@@ -12,7 +12,7 @@ export function Progress({ value, className, label }: { value: number; className
       className={cn("h-2 w-full overflow-hidden rounded-full bg-surface", className)}
     >
       <div
-        className="h-full rounded-full bg-gradient-to-r from-primary to-secondary transition-[width] duration-500"
+        className="h-full rounded-full bg-gradient-to-r from-primary to-secondary progress-fill transition-[width] duration-500"
         style={{ width: `${v}%` }}
       />
     </div>

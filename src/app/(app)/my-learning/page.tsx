@@ -86,7 +86,7 @@ export default async function MyLearningPage() {
         )}
         {done.length > 0 && (
           <>
-            <h3 className="mb-3 mt-8 text-sm font-semibold uppercase tracking-wider text-muted">Completed</h3>
+            <h3 className="mb-3 mt-8 text-sm font-semibold text-muted">Completed</h3>
             <ul className="flex flex-wrap gap-2">
               {done.map((c) => (
                 <li key={c.courseId}>

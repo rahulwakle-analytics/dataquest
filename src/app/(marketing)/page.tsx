@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { SubjectIcon } from "@/components/catalog/subject-icon";
 import { Faq } from "@/components/home/faq";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { ProductPreview } from "@/components/home/product-preview";
 import { PricingTable } from "@/components/pricing-table";
 import { Section } from "@/components/section";
@@ -108,6 +109,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <RevealOnScroll />
       {/* Hero */}
       <section className="relative overflow-hidden">
         <div
@@ -173,7 +175,7 @@ export default async function HomePage() {
               return (
                 <li key={s.slug}>
                   <Link href={`/courses/${s.slug}`} className="group block h-full focus-visible:outline-none">
-                    <Card className="flex h-full flex-col p-5 transition-all duration-200 group-hover:-translate-y-0.5 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">
+                    <Card className="lift-child flex h-full flex-col p-5 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
                       <SubjectIcon icon={s.icon} accent={s.accent} />
                       <h3 className="mt-4 font-semibold">{s.name}</h3>
                       <p className="mt-1 flex-1 text-sm leading-relaxed text-muted">{s.tagline}</p>
@@ -226,7 +228,7 @@ export default async function HomePage() {
           {playgrounds.map((p) => (
             <li key={p.href}>
               <Link href={p.href} className="group block h-full focus-visible:outline-none">
-                <Card className="flex h-full flex-col p-5 transition-colors duration-200 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+                <Card className="lift-child flex h-full flex-col p-5 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
                   <span className="inline-flex size-10 items-center justify-center rounded-xl bg-secondary/10 text-secondary">
                     <p.icon className="size-5" aria-hidden="true" />
                   </span>
@@ -257,7 +259,7 @@ export default async function HomePage() {
           ].map((c) => (
             <li key={c.href}>
               <Link href={c.href} className="group block h-full focus-visible:outline-none">
-                <Card className="flex h-full flex-col p-6 transition-colors duration-200 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+                <Card className="lift-child flex h-full flex-col p-6 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
                   <span className="inline-flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
                     <c.icon className="size-5" aria-hidden="true" />
                   </span>
@@ -294,7 +296,7 @@ export default async function HomePage() {
           {projects.map((p) => (
             <li key={p.slug}>
               <Link href={`/projects#${p.slug}`} className="group block h-full focus-visible:outline-none">
-                <Card className="flex h-full flex-col p-5 transition-colors duration-200 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
+                <Card className="lift-child flex h-full flex-col p-5 group-hover:border-primary/50 group-focus-visible:ring-2 group-focus-visible:ring-primary">
                   <div className="flex flex-wrap gap-2">
                     {p.tools.map((t) => (
                       <Badge key={t}>{t}</Badge>
