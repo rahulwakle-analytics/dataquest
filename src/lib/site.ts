@@ -1,5 +1,5 @@
 export const site = {
-  name: "DataQuest",
+  name: "Analyst Forge",
   tagline: "Learn data analytics by doing.",
   description:
     "A free, hands-on learning platform for data analysts: structured courses, quizzes with explanations, and real SQL, Excel and Python practice in your browser.",

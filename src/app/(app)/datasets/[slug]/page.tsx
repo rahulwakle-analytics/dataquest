@@ -28,7 +28,7 @@ export default async function DatasetPage({ params }: Props) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: `${d.name} (DataQuest sample dataset)`,
+    name: `${d.name} (Analyst Forge sample dataset)`,
     description: d.description,
     isAccessibleForFree: true,
     distribution: d.files.map((f) => ({ "@type": "DataDownload", encodingFormat: "text/csv", contentUrl: `/datasets/${f.file}` })),

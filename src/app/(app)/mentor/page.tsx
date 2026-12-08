@@ -49,7 +49,7 @@ export default async function MentorPage({ searchParams }: Props) {
         <EmptyState
           icon={<KeyRound className="size-6" />}
           title="The AI mentor isn't switched on yet"
-          description="This server doesn't have an Anthropic API key configured, so the mentor can't answer questions. Everything else in DataQuest works as normal."
+          description="This server doesn't have an Anthropic API key configured, so the mentor can't answer questions. Everything else in Analyst Forge works as normal."
           action={
             <Link href="/courses" className="text-sm font-medium text-primary hover:underline">
               Keep learning

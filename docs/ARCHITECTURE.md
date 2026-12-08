@@ -1,6 +1,6 @@
 # Architecture
 
-DataQuest is a modular monolith: one Next.js App Router application backed by Supabase (Postgres, Auth,
+Analyst Forge is a modular monolith: one Next.js App Router application backed by Supabase (Postgres, Auth,
 Storage, Row Level Security). Practice engines run in the learner's browser.
 
 ## Layers

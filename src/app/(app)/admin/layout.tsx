@@ -3,7 +3,7 @@ import { AdminNav } from "@/components/admin/admin-nav";
 import { PageShell } from "@/components/page-shell";
 import { requireStaff } from "@/lib/auth/session";
 
-export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin | DataQuest" }, robots: { index: false } };
+export const metadata: Metadata = { title: { default: "Admin", template: "%s | Admin | Analyst Forge" }, robots: { index: false } };
 
 /** Every admin page is behind this server-side role check; the database enforces it again via RLS. */
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

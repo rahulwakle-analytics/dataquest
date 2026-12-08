@@ -1,5 +1,5 @@
 /**
- * Adapts the original DataQuest TypeScript curriculum (src/content) into the seed format, so the
+ * Adapts the original Analyst Forge TypeScript curriculum (src/content) into the seed format, so the
  * 32 existing lessons, their knowledge checks and all practice challenges move into the database
  * unchanged in substance.
  */

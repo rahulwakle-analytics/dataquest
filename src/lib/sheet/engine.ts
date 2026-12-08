@@ -1,5 +1,5 @@
 /**
- * DataQuest formula engine.
+ * Analyst Forge formula engine.
  *
  * A small spreadsheet calculation engine written for the practice exercises. It parses and
  * evaluates a subset of Excel's formula language: arithmetic, comparison, text joining,

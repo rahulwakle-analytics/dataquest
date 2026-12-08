@@ -41,12 +41,19 @@ test.describe("admin", () => {
     // Invalid content is rejected; valid content saves.
     await page.goto(`/admin/lessons/${lesson!.id}`);
     const content = page.getByLabel("Lesson content (JSON)");
-    await content.evaluate((el: HTMLTextAreaElement) => (el.value = ""));
-    await content.fill('{"objectives": []}');
+    // The editor is an uncontrolled textarea read through FormData, so set its whole value directly:
+    // typing into a very large textarea is slow and has been flaky.
+    const setContent = (value: string) =>
+      content.evaluate((el: HTMLTextAreaElement, v) => {
+        el.value = v;
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      }, value);
+    // Wait for hydration (the save button is enabled then) so React can't reset the field afterwards.
+    await expect(page.getByRole("button", { name: "Save lesson" })).toBeEnabled();
+    await setContent('{"objectives": []}');
     await page.getByRole("button", { name: "Save lesson" }).click();
     await expect(page.getByText(/Lesson content: objectives/)).toBeVisible();
-    await content.evaluate((el: HTMLTextAreaElement) => (el.value = ""));
-    await content.fill(JSON.stringify({ objectives: ["Read a box plot"], explanation: ["The box spans the interquartile range."], summary: ["Box = middle 50%."] }));
+    await setContent(JSON.stringify({ objectives: ["Read a box plot"], explanation: ["The box spans the interquartile range."], summary: ["Box = middle 50%."] }));
     await page.getByRole("button", { name: "Save lesson" }).click();
     await expect(page.getByText("Lesson saved.")).toBeVisible();
 

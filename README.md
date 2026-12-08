@@ -1,6 +1,6 @@
 <div align="center">
 
-# 📊 DataQuest
+# 📊 Analyst Forge
 
 ### Stop watching tutorials. Start solving real data problems.
 
@@ -19,7 +19,7 @@ all running **in your browser**, checked automatically against hidden test data.
 
 **[Try it live →](https://dataquest-zeta.vercel.app)**
 
-<img src="docs/screenshots/home.webp" alt="DataQuest homepage" width="900">
+<img src="docs/screenshots/home.webp" alt="Analyst Forge homepage" width="900">
 
 </div>
 
