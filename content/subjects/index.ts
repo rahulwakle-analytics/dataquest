@@ -1,8 +1,9 @@
 import { legacyCourses } from "../legacy";
-import type { CourseSeed, QuestionSeed, SubjectSeed } from "../seed-types";
+import type { CourseSeed, ModuleSeed, QuestionSeed, SubjectSeed } from "../seed-types";
 import { analyticsFundamentals } from "./analytics-fundamentals";
 import { businessAnalytics } from "./business-analytics";
 import { dataVisualization } from "./data-visualization";
+import { dataVizAdvanced, dataVizIntermediate } from "./data-visualization-advanced";
 import { excelCourses } from "./excel";
 import { excelAdvanced } from "./excel-advanced";
 import { interviewPrep } from "./interview-prep";
@@ -12,11 +13,17 @@ import { pythonCourses } from "./python";
 import { pythonAdvanced } from "./python-advanced";
 import { sqlFinalQuestions } from "./sql";
 import { statistics } from "./statistics";
+import { statisticsAdvanced, statisticsIntermediateModules } from "./statistics-advanced";
 import { tableauCourses } from "./tableau";
+import { tableauAdvanced, tableauIntermediateModules } from "./tableau-advanced";
 
 type Meta = Omit<SubjectSeed, "courses" | "finalQuestions">;
 
 const meta = (m: Meta, courses: CourseSeed[], finalQuestions: QuestionSeed[] = []): SubjectSeed => ({ ...m, courses, finalQuestions });
+
+/** Appends extra modules to the course at the given level. */
+const extend = (courses: CourseSeed[], level: CourseSeed["level"], extra: ModuleSeed[]): CourseSeed[] =>
+  courses.map((c) => (c.level === level ? { ...c, modules: [...c.modules, ...extra] } : c));
 
 /** The ten subjects, in catalogue order. */
 export const subjects: SubjectSeed[] = [
@@ -65,7 +72,7 @@ export const subjects: SubjectSeed[] = [
     },
     [
       ...legacyCourses("power-bi"),
-      ...powerBiCourses.map((c) => (c.level === "intermediate" ? { ...c, modules: [...c.modules, ...powerBiIntermediateModules] } : c)),
+      ...extend(powerBiCourses, "intermediate", powerBiIntermediateModules),
       powerBiAdvanced,
     ],
   ),
@@ -89,7 +96,7 @@ export const subjects: SubjectSeed[] = [
       icon: "sigma",
       accent: "violet",
     },
-    statistics,
+    [...extend(statistics, "intermediate", statisticsIntermediateModules), statisticsAdvanced],
   ),
   meta(
     {
@@ -100,7 +107,7 @@ export const subjects: SubjectSeed[] = [
       icon: "pie-chart",
       accent: "teal",
     },
-    dataVisualization,
+    [...dataVisualization, dataVizIntermediate, dataVizAdvanced],
   ),
   meta(
     {
@@ -111,7 +118,7 @@ export const subjects: SubjectSeed[] = [
       icon: "layout",
       accent: "blue",
     },
-    [...legacyCourses("tableau"), ...tableauCourses],
+    [...legacyCourses("tableau"), ...extend(tableauCourses, "intermediate", tableauIntermediateModules), tableauAdvanced],
   ),
   meta(
     {
