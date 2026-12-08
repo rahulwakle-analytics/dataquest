@@ -271,15 +271,14 @@ begin
     raise exception 'Quiz not found' using errcode = 'P0002';
   end if;
 
-  -- Resume an unfinished attempt that is still within its time limit (handles refreshes and dropped connections).
+  -- "Retake" discards the unfinished attempt; otherwise resume one that is still within its time
+  -- limit (handles refreshes and dropped connections).
+  if p_force_new then
+    delete from public.quiz_attempts where user_id = uid and quiz_id = p_quiz_id and submitted_at is null;
+  end if;
   select * into att from public.quiz_attempts
    where user_id = uid and quiz_id = p_quiz_id and submitted_at is null and (deadline_at is null or deadline_at > now())
    order by started_at desc limit 1;
-
-  if att.id is not null and p_force_new then
-    delete from public.quiz_attempts where id = att.id;
-    att := null;
-  end if;
 
   if att.id is null then
     select array_agg(qq.question_id order by case when qz.shuffle_questions then random() else qq.sort_order end)
