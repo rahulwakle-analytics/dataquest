@@ -4,7 +4,7 @@ import { Award, BookOpen, Bot, Compass, FolderKanban, GraduationCap, Home, ListC
 export type NavItem = { label: string; href: string; icon: LucideIcon; auth?: boolean; staff?: boolean; match?: string[]; ready?: boolean };
 
 /** Sections that are not built yet stay hidden rather than linking to an empty page. */
-export const READY = new Set(["/home", "/courses", "/my-learning", "/quizzes", "/practice", "/projects", "/interview", "/mentor", "/achievements", "/profile"]);
+export const READY = new Set(["/home", "/courses", "/my-learning", "/quizzes", "/practice", "/projects", "/interview", "/mentor", "/achievements", "/profile", "/admin"]);
 export type NavGroup = { label: string; items: NavItem[] };
 
 /** Main application navigation, grouped so the sidebar stays scannable. */

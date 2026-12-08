@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Activity, ArrowRight, Award, BookOpen, CheckCircle2, Flame, ListChecks, PlayCircle, Sparkles, Target, TrendingDown, Zap } from "lucide-react";
+import { Activity, ArrowRight, Award, Megaphone, BookOpen, CheckCircle2, Flame, ListChecks, PlayCircle, Sparkles, Target, TrendingDown, Zap } from "lucide-react";
 import { SubjectIcon } from "@/components/catalog/subject-icon";
 import { Panel, Ring, StatCard } from "@/components/dashboard/widgets";
 import { EmptyState, PageShell } from "@/components/page-shell";
@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { requireViewer } from "@/lib/auth/session";
+import { createClient } from "@/lib/supabase/server";
 import { getEnrolledCourses, getRecentActivity, getRecentAttempts, getStarterLesson, getStats, getWeakTopics } from "@/lib/dashboard/queries";
 import { timeAgo } from "@/lib/format";
 import { levelForXp, levelTitle } from "@/lib/gamification/levels";
@@ -40,6 +41,16 @@ export default async function HomePage() {
   const p = viewer.profile;
   const [stats, courses, weak, attempts, activity] = await Promise.all([getStats(), getEnrolledCourses(viewer), getWeakTopics(), getRecentAttempts(viewer), getRecentActivity(viewer)]);
   const starter = courses.length ? null : await getStarterLesson();
+  // Staff can read drafts through RLS, so filter explicitly to what learners should see.
+  const now = new Date().toISOString();
+  const { data: announcements } = await (await createClient())
+    .from("announcements")
+    .select("id, title, body, href")
+    .eq("is_published", true)
+    .lte("starts_at", now)
+    .or(`ends_at.is.null,ends_at.gt.${now}`)
+    .order("created_at", { ascending: false })
+    .limit(2);
   const lvl = levelForXp(p.xp);
   const inProgress = courses.filter((c) => !c.completed);
   const resume = inProgress[0] ?? null;
@@ -50,6 +61,19 @@ export default async function HomePage() {
 
   return (
     <PageShell width="wide">
+      {announcements?.map((a) => (
+        <aside key={a.id} aria-label="Announcement" className="mb-4 flex items-start gap-3 rounded-2xl border border-secondary/30 bg-secondary/10 px-4 py-3 text-sm">
+          <Megaphone className="mt-0.5 size-4 shrink-0 text-secondary" aria-hidden="true" />
+          <p>
+            <span className="font-medium">{a.title}.</span> <span className="text-muted">{a.body}</span>{" "}
+            {a.href && (
+              <Link href={a.href} className="font-medium text-primary hover:underline">
+                Learn more
+              </Link>
+            )}
+          </p>
+        </aside>
+      ))}
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm text-muted">{isNew ? "Welcome to DataQuest" : "Welcome back"}</p>
