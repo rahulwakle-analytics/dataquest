@@ -12,10 +12,11 @@ async function coursePages() {
   if (!isSupabaseConfigured) return [];
   const db = createClient(supabaseUrl, supabaseAnonKey, { auth: { persistSession: false } });
   const { data } = await db.from("lessons").select("slug, modules!inner(courses!inner(slug, subjects!inner(slug)))").eq("is_published", true);
-  const urls = new Set<string>(["/courses", "/quizzes"]);
+  const urls = new Set<string>(["/courses", "/quizzes", "/study"]);
   for (const l of data ?? []) {
     const c = (l.modules as unknown as { courses: { slug: string; subjects: { slug: string } } }).courses;
     urls.add(`/courses/${c.subjects.slug}`);
+    urls.add(`/study/${c.subjects.slug}`);
     urls.add(`/courses/${c.subjects.slug}/${c.slug}`);
     urls.add(`/courses/${c.subjects.slug}/${c.slug}/${l.slug}`);
   }

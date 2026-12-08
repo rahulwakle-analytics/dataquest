@@ -1,10 +1,10 @@
 import type { LucideIcon } from "lucide-react";
-import { Award, BookOpen, Bot, Compass, FolderKanban, GraduationCap, Home, ListChecks, MessagesSquare, Shield, Terminal, User } from "lucide-react";
+import { Award, BookOpen, Bot, Compass, FolderKanban, GraduationCap, Home, ListChecks, MessagesSquare, NotebookText, Shield, Terminal, User } from "lucide-react";
 
 export type NavItem = { label: string; href: string; icon: LucideIcon; auth?: boolean; staff?: boolean; match?: string[]; ready?: boolean };
 
 /** Sections that are not built yet stay hidden rather than linking to an empty page. */
-export const READY = new Set(["/home", "/courses", "/my-learning", "/quizzes", "/practice", "/projects", "/interview", "/mentor", "/achievements", "/profile", "/admin"]);
+export const READY = new Set(["/home", "/courses", "/my-learning", "/quizzes", "/study", "/practice", "/projects", "/interview", "/mentor", "/achievements", "/profile", "/admin"]);
 export type NavGroup = { label: string; items: NavItem[] };
 
 /** Main application navigation, grouped so the sidebar stays scannable. */
@@ -16,6 +16,7 @@ export const navGroups: NavGroup[] = [
       { label: "Explore Courses", href: "/courses", icon: Compass, match: ["/courses"] },
       { label: "My Learning", href: "/my-learning", icon: BookOpen, auth: true },
       { label: "Quizzes", href: "/quizzes", icon: ListChecks },
+      { label: "Study Material", href: "/study", icon: NotebookText },
     ],
   },
   {
