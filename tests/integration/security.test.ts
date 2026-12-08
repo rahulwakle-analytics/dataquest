@@ -47,7 +47,7 @@ d("row level security", () => {
     const a = await newLearner();
     const b = await newLearner();
     const { data: lesson } = await admin().from("lessons").select("id").eq("is_published", true).limit(1).single();
-    await a.client.rpc("complete_lesson", { p_lesson_id: lesson!.id });
+    await a.client.rpc("track_lesson_visit", { p_lesson_id: lesson!.id });
 
     const fromB = await b.client.from("lesson_progress").select("*").eq("user_id", a.id);
     expect(fromB.data).toHaveLength(0);
@@ -97,22 +97,37 @@ d("row level security", () => {
 });
 
 d("lessons and XP", () => {
-  it("awards lesson XP exactly once", async () => {
+  it("completes a lesson by passing its topic quiz, awarding lesson XP exactly once", async () => {
     const { client, id } = await newLearner();
-    const { data: lesson } = await admin().from("lessons").select("id, xp_reward").eq("is_published", true).limit(1).single();
-    const first = await client.rpc("complete_lesson", { p_lesson_id: lesson!.id });
+    const { data: quiz } = await admin().from("quizzes").select("id, lesson_id, xp_reward, lessons(xp_reward)").eq("kind", "topic").limit(1).single();
+    const lessonXp = (quiz!.lessons as unknown as { xp_reward: number }).xp_reward;
+
+    const early = await client.rpc("complete_lesson", { p_lesson_id: quiz!.lesson_id });
+    expect(early.error?.message).toMatch(/topic quiz/);
+
+    const pass = async () => {
+      const start = await client.rpc("start_quiz_attempt", { p_quiz_id: quiz!.id, p_force_new: true });
+      const ids = start.data.questions.map((q: { id: string }) => q.id);
+      const key = await answerKey(ids);
+      for (const qid of ids) await client.rpc("answer_question", { p_attempt_id: start.data.attempt_id, p_question_id: qid, p_option_ids: key.get(qid) });
+      return client.rpc("submit_quiz_attempt", { p_attempt_id: start.data.attempt_id });
+    };
+    const first = await pass();
     expect(first.error).toBeNull();
-    expect(first.data.xp_awarded).toBeGreaterThanOrEqual(lesson!.xp_reward);
-    const again = await client.rpc("complete_lesson", { p_lesson_id: lesson!.id });
-    expect(again.data.xp_awarded).toBe(0);
-    expect(again.data.already_completed).toBe(true);
+    expect(first.data.lesson_completed).toBe(true);
+    expect(first.data.xp_awarded).toBe(quiz!.xp_reward + lessonXp);
+    expect(first.data.achievements.map((a: { slug: string }) => a.slug)).toEqual(expect.arrayContaining(["first-lesson", "first-quiz"]));
+
+    const second = await pass();
+    expect(second.data.xp_awarded).toBe(0);
+    expect(second.data.lesson_completed).toBe(false);
 
     const { data: events } = await admin().from("xp_events").select("source_type").eq("user_id", id).eq("source_type", "lesson");
     expect(events).toHaveLength(1);
-    const { data: profile } = await admin().from("profiles").select("current_streak, xp").eq("id", id).single();
+    const { data: progress } = await client.from("lesson_progress").select("completed_at").eq("lesson_id", quiz!.lesson_id).single();
+    expect(progress!.completed_at).not.toBeNull();
+    const { data: profile } = await admin().from("profiles").select("current_streak").eq("id", id).single();
     expect(profile!.current_streak).toBe(1);
-    // First lesson badge is granted with its bonus.
-    expect(first.data.achievements.map((a: { slug: string }) => a.slug)).toContain("first-lesson");
   });
 });
 

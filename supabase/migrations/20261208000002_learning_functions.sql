@@ -167,10 +167,9 @@ begin
   insert into public.lesson_progress (user_id, lesson_id) values (uid, p_lesson_id) on conflict do nothing;
 end $$;
 
-create or replace function public.complete_lesson(p_lesson_id uuid) returns jsonb
+create or replace function public._complete_lesson(uid uuid, p_lesson_id uuid) returns jsonb
 language plpgsql security definer set search_path = public as $$
 declare
-  uid uuid := public._require_user();
   les record;
   was_complete boolean;
   xp integer := 0;
@@ -190,12 +189,14 @@ begin
     raise exception 'Lesson not found' using errcode = 'P0002';
   end if;
 
-  perform public.track_lesson_visit(p_lesson_id);
+  insert into public.enrollments (user_id, course_id, last_lesson_id) values (uid, les.course_id, p_lesson_id)
+  on conflict (user_id, course_id) do update set last_lesson_id = excluded.last_lesson_id, last_accessed_at = now();
+  insert into public.lesson_progress (user_id, lesson_id) values (uid, p_lesson_id) on conflict do nothing;
   select completed_at is not null into was_complete from public.lesson_progress where user_id = uid and lesson_id = p_lesson_id for update;
   if not was_complete then
     update public.lesson_progress set completed_at = now() where user_id = uid and lesson_id = p_lesson_id;
     xp := public._award_xp(uid, 'lesson', p_lesson_id::text, les.xp_reward, les.subject_id);
-    perform public._log_activity(uid, 'lesson_completed', 'Completed ' || les.title, '/learn/' || les.subject_slug || '/' || les.course_slug || '/' || les.slug);
+    perform public._log_activity(uid, 'lesson_completed', 'Completed ' || les.title, '/courses/' || les.subject_slug || '/' || les.course_slug || '/' || les.slug);
   end if;
   perform public._touch_streak(uid);
 
@@ -208,12 +209,26 @@ begin
     course_xp := public._award_xp(uid, 'course', les.course_id::text, 100, les.subject_id);
     if course_xp > 0 then
       course_done := true;
-      perform public._log_activity(uid, 'course_completed', 'Finished the course ' || les.course_title, '/learn/' || les.subject_slug || '/' || les.course_slug);
+      perform public._log_activity(uid, 'course_completed', 'Finished the course ' || les.course_title, '/courses/' || les.subject_slug || '/' || les.course_slug);
     end if;
   end if;
 
   badges := public._evaluate_achievements(uid);
   return jsonb_build_object('xp_awarded', xp + course_xp, 'already_completed', was_complete, 'course_completed', course_done, 'achievements', badges);
+end $$;
+
+-- A lesson with a topic quiz is completed by passing that quiz (see submit_quiz_attempt), so XP
+-- rewards understanding rather than a click. Lessons without a quiz can be marked complete here.
+create or replace function public.complete_lesson(p_lesson_id uuid) returns jsonb
+language plpgsql security definer set search_path = public as $$
+declare uid uuid := public._require_user();
+begin
+  if exists (select 1 from public.quizzes q where q.lesson_id = p_lesson_id and q.kind = 'topic' and q.is_published)
+     and not exists (select 1 from public.quiz_attempts a join public.quizzes q on q.id = a.quiz_id
+                      where a.user_id = uid and q.lesson_id = p_lesson_id and q.kind = 'topic' and a.passed) then
+    raise exception 'Pass this lesson''s topic quiz to complete it' using errcode = '22023';
+  end if;
+  return public._complete_lesson(uid, p_lesson_id);
 end $$;
 
 -- ---------------------------------------------------------------------------------------------
@@ -402,6 +417,7 @@ declare
   pct numeric;
   xp integer := 0;
   badges jsonb := '[]'::jsonb;
+  lesson_result jsonb;
 begin
   select * into att from public.quiz_attempts where id = p_attempt_id and user_id = uid for update;
   if att.id is null then
@@ -434,13 +450,19 @@ begin
 
   if pct >= qz.pass_percent then
     xp := public._award_xp(uid, 'quiz', qz.id::text, qz.xp_reward, qz.subject_id);
+    if qz.kind = 'topic' and qz.lesson_id is not null then
+      lesson_result := public._complete_lesson(uid, qz.lesson_id);
+      xp := xp + coalesce((lesson_result ->> 'xp_awarded')::integer, 0);
+    end if;
   end if;
   perform public._log_activity(uid, 'quiz_submitted', 'Scored ' || round(pct)::text || '% on ' || qz.title, '/quizzes/' || qz.slug,
                                jsonb_build_object('attempt_id', p_attempt_id, 'accuracy', pct, 'passed', pct >= qz.pass_percent));
   perform public._touch_streak(uid);
   badges := public._evaluate_achievements(uid);
 
-  return public._attempt_result(p_attempt_id) || jsonb_build_object('xp_awarded', xp, 'achievements', badges);
+  return public._attempt_result(p_attempt_id) || jsonb_build_object('xp_awarded', xp, 'achievements', badges || coalesce(lesson_result -> 'achievements', '[]'::jsonb),
+                                                                   'lesson_completed', lesson_result is not null and not coalesce((lesson_result ->> 'already_completed')::boolean, true),
+                                                                   'course_completed', coalesce((lesson_result ->> 'course_completed')::boolean, false));
 end $$;
 
 create or replace function public.get_attempt_result(p_attempt_id uuid) returns jsonb
