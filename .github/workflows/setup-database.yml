@@ -30,7 +30,7 @@ jobs:
             exit 1
           fi
       - uses: actions/checkout@v4
-      - uses: supabase/setup-cli@v1
+      - uses: supabase/setup-cli@v3
         with:
           version: latest
       - name: Apply migrations${{ inputs.include_seed && ' and seed' || '' }}
